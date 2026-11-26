@@ -77,15 +77,22 @@ if (proc) {
   }
 }
 
-// depth: photos drift inside their frames at their own rate while the page scrolls
-if (!reduced) {
-  document.querySelectorAll(".work img").forEach((img) => {
-    gsap.fromTo(img, { yPercent: -8 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
-  });
-  document.querySelectorAll(".shop").forEach((fig) => {
-    const d = parseFloat(fig.dataset.depth || 0), img = fig.querySelector("img");
-    gsap.fromTo(img, { yPercent: -12 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: fig, start: "top bottom", end: "bottom top", scrub: true } });
-    gsap.fromTo(fig, { y: 40 * d }, { y: -40 * d, ease: "none", scrollTrigger: { trigger: fig.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
+// works (dealt moment 2): the pinned stage shows one chapter per quarter of its scroll; on the phone the chapters simply stack
+const chapters = document.querySelector("[data-chapters]");
+if (chapters) {
+  const items = [...chapters.querySelectorAll(".chapter")], ticks = [...chapters.querySelectorAll(".chapters__rule li")];
+  const pin = matchMedia("(min-width: 761px)");
+  let cur = -1;
+  const showCh = (k) => { if (k === cur) return; cur = k; items.forEach((c, i) => c.classList.toggle("is-on", i === k)); ticks.forEach((t, i) => t.classList.toggle("on", i <= k)); };
+  if (pin.matches) {
+    showCh(0);
+    ScrollTrigger.create({ trigger: chapters, start: "top top", end: "bottom bottom", onUpdate: (st) => showCh(Math.min(items.length - 1, Math.floor(st.progress * items.length * 0.999))) });
+  } else items.forEach((c) => c.classList.add("is-on"));
+  // before / after
+  chapters.querySelectorAll(".compare").forEach((cmp) => {
+    const r = cmp.querySelector(".compare__range");
+    const set = () => cmp.style.setProperty("--cut", r.value + "%");
+    r.addEventListener("input", set); set();
   });
 }
 

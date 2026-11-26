@@ -233,23 +233,69 @@
     </div>
   </section>
 
-  <!-- homes and buildings: one large work, two beside it; each photo is revealed by a sweeping cut line -->
+  <!-- works: pinned chapters, one per job; the photo changes behind a steel cut line; the shops chapter ends on a before/after (overdrive, dealt moment 2) -->
   <section class="sec sec--works" id="obras" aria-labelledby="obras-h">
-    <div class="sec__in">
-      <h2 id="obras-h" class="sec__title rv"><span class="ln"><span>Viviendas y edificios.</span></span> <span class="ln"><span class="muted">Climatización y ventilación integradas a la arquitectura.</span></span></h2>
-      <div class="works">
-        <figure class="work work--lead rv">
-          <div class="work__img"><img src="/img/figueroa-alcorta-800.jpg" srcset="/img/figueroa-alcorta-800.jpg 800w, /img/figueroa-alcorta-1600.jpg 1600w" sizes="(max-width: 760px) 100vw, 58vw" alt="Interior de la Vivienda Figueroa Alcorta con el cielorraso de yeso continuo y difusores de ranura embutidos" width="1600" height="1067" loading="lazy" decoding="async"></div>
-          <figcaption><span class="work__spec">Vivienda · VRV</span><h3>Vivienda Figueroa Alcorta</h3><p>Equipos de baja silueta y difusores de ranura embutidos en el cielorraso de yeso, sin equipos ni rejillas a la vista.</p></figcaption>
-        </figure>
-        <figure class="work rv">
-          <div class="work__img"><img src="/img/araujo-800.jpg" srcset="/img/araujo-800.jpg 800w, /img/araujo-1600.jpg 1600w" sizes="(max-width: 760px) 100vw, 34vw" alt="Edificio Araujo, doce pisos con ventilación mecánica" width="1600" height="1067" loading="lazy" decoding="async"></div>
-          <figcaption><span class="work__spec">Edificio · Ventilación mecánica</span><h3>Edificio Araujo</h3><p>Extracción centralizada en palieres y un conducto por departamento para la campana, en 12 pisos.</p></figcaption>
-        </figure>
-        <figure class="work rv">
-          <div class="work__img"><img src="/img/vivienda-eco-800.jpg" srcset="/img/vivienda-eco-800.jpg 800w, /img/vivienda-eco-1600.jpg 1600w" sizes="(max-width: 760px) 100vw, 34vw" alt="Vivienda ECO en Recoleta, estructura de madera con el sistema de climatización oculto" width="1600" height="1067" loading="lazy" decoding="async"></div>
-          <figcaption><span class="work__spec">Vivienda en madera · VRV</span><h3>Vivienda ECO, Recoleta</h3><p>Conductos coordinados con la estructura de madera y la aislación, con todo el sistema oculto.</p></figcaption>
-        </figure>
+    <div class="works__head sec__in">
+      <h2 id="obras-h" class="sec__title"><span class="ln"><span>Obras.</span></span> <span class="ln"><span class="muted">Lo que no se ve, fotografiado durante la obra.</span></span></h2>
+    </div>
+    <div class="chapters" data-chapters>
+      <div class="chapters__stage">
+        <ol class="chapters__rule" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+        <article class="chapter" data-ch="0">
+          <div class="chapter__text">
+            <span class="chapter__n">01 / 04</span>
+            <h3>Vivienda Figueroa Alcorta</h3>
+            <p class="chapter__spec">Vivienda · VRV</p>
+            <p>Equipos de baja silueta y difusores de ranura embutidos en el cielorraso de yeso, sin equipos ni rejillas a la vista.</p>
+          </div>
+          <div class="chapter__pics">
+            <img class="chapter__main" src="/img/obras/fig-cielorraso-1600.webp" srcset="/img/obras/fig-cielorraso-800.webp 800w, /img/obras/fig-cielorraso-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 60vw" alt="Estructura del cielorraso de la Vivienda Figueroa Alcorta durante la obra, con el pleno abierto y las cañerías a la vista" width="1600" height="1200" loading="lazy" decoding="async">
+            <img class="chapter__sat" src="/img/obras/fig-ranura-800.webp" alt="Difusor de ranura instalado en el cielorraso de yeso" width="800" height="1067" loading="lazy" decoding="async">
+          </div>
+        </article>
+        <article class="chapter" data-ch="1">
+          <div class="chapter__text">
+            <span class="chapter__n">02 / 04</span>
+            <h3>Vivienda ECO, Recoleta</h3>
+            <p class="chapter__spec">Vivienda en madera · VRV</p>
+            <p>Conductos coordinados con la estructura de madera y la aislación, con todo el sistema oculto.</p>
+          </div>
+          <div class="chapter__pics">
+            <img class="chapter__main" src="/img/obras/eco-madera-1600.webp" srcset="/img/obras/eco-madera-800.webp 800w, /img/obras/eco-madera-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 60vw" alt="Estructura de madera de la Vivienda ECO con los conductos coordinados entre las vigas" width="1600" height="1200" loading="lazy" decoding="async">
+            <img class="chapter__sat" src="/img/obras/eco-conducto-800.webp" alt="Conducto flexible aislado pasando entre las vigas de madera" width="800" height="1067" loading="lazy" decoding="async">
+          </div>
+        </article>
+        <article class="chapter" data-ch="2">
+          <div class="chapter__text">
+            <span class="chapter__n">03 / 04</span>
+            <h3>Edificio Araujo</h3>
+            <p class="chapter__spec">Edificio · Ventilación mecánica</p>
+            <p>Extracción centralizada en palieres y un conducto por departamento para la campana, en 12 pisos.</p>
+          </div>
+          <div class="chapter__pics">
+            <img class="chapter__main" src="/img/obras/araujo-conductos-1600.webp" srcset="/img/obras/araujo-conductos-800.webp 800w, /img/obras/araujo-conductos-1600.webp 1280w" sizes="(max-width: 760px) 100vw, 60vw" alt="Tramos de conducto de chapa galvanizada fabricados para el Edificio Araujo" width="1280" height="720" loading="lazy" decoding="async">
+            <img class="chapter__sat" src="/img/obras/araujo-terraza-800.webp" alt="Terraza del Edificio Araujo con vista a la ciudad" width="800" height="1423" loading="lazy" decoding="async">
+          </div>
+        </article>
+        <article class="chapter chapter--compare" data-ch="3">
+          <div class="chapter__text">
+            <span class="chapter__n">04 / 04</span>
+            <h3>Locales comerciales</h3>
+            <p class="chapter__spec">Veterinaria Panda, Olleros · Reacondicionamiento</p>
+            <p>Rooftop existente puesto en marcha, conductos ajustados y climatización propia en planta alta.</p>
+            <p class="chapter__also">También: Veterinaria Panda, Recoleta · Lavadero Mauro</p>
+          </div>
+          <div class="chapter__pics">
+            <div class="compare" style="--cut: 50%">
+              <img class="compare__after" src="/img/obras/olleros-despues-800.webp" srcset="/img/obras/olleros-despues-800.webp 800w, /img/obras/olleros-despues-1600.webp 1200w" sizes="(max-width: 760px) 100vw, 40vw" alt="Interior del conducto existente después del reacondicionamiento" width="1200" height="1600" loading="lazy" decoding="async">
+              <img class="compare__before" src="/img/obras/olleros-antes-800.webp" srcset="/img/obras/olleros-antes-800.webp 800w, /img/obras/olleros-antes-1600.webp 1200w" sizes="(max-width: 760px) 100vw, 40vw" alt="Interior del mismo conducto antes del reacondicionamiento" width="1200" height="1600" loading="lazy" decoding="async">
+              <span class="compare__tag compare__tag--a">Antes</span><span class="compare__tag compare__tag--b">Después</span>
+              <span class="compare__line" aria-hidden="true"></span>
+              <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Comparar el conducto antes y después">
+            </div>
+            <img class="chapter__sat" src="/img/obras/panda-local-800.webp" alt="Local de la Veterinaria Panda terminado, con la climatización integrada al cielorraso" width="800" height="593" loading="lazy" decoding="async">
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -265,27 +311,6 @@
         <li class="rv"><h3>Un interlocutor técnico</h3><p>Seguimiento directo por proyecto, con la misma persona desde la primera visita.</p></li>
         <li class="rv"><h3>Transparencia técnica</h3><p>Explicamos por qué elegimos cada solución, qué alternativas hay y su costo operativo.</p></li>
       </ul>
-    </div>
-  </section>
-
-  <!-- shops: a staggered strip, each photo drifting at its own depth while the page scrolls -->
-  <section class="sec sec--shops" id="obras-comercios" aria-labelledby="comercios-h">
-    <div class="sec__in">
-      <h2 id="comercios-h" class="sec__title rv"><span class="ln"><span>Locales comerciales.</span></span> <span class="ln"><span class="muted">Extracción, ventilación y reacondicionamiento.</span></span></h2>
-      <div class="shops">
-        <figure class="shop rv" data-depth="-1">
-          <div class="shop__img"><img src="/img/lavadero-mauro-800.jpg" alt="Lavadero Mauro con conductos de extracción aislados" width="800" height="1000" loading="lazy" decoding="async"></div>
-          <figcaption><span class="work__spec">Comercio · Extracción</span><h3>Lavadero Mauro</h3><p>Extracción motorizada del aire caliente de las lavadoras, con conductos aislados para evitar la condensación.</p></figcaption>
-        </figure>
-        <figure class="shop rv" data-depth="1">
-          <div class="shop__img"><img src="/img/veterinaria-panda-800.jpg" alt="Veterinaria Panda en Recoleta, climatización y ventilación del local" width="800" height="1000" loading="lazy" decoding="async"></div>
-          <figcaption><span class="work__spec">Comercio · Climatización y ventilación</span><h3>Veterinaria Panda, Recoleta</h3><p>Dos multisplit con extracción e inyección independientes para el confort del local todo el día.</p></figcaption>
-        </figure>
-        <figure class="shop rv" data-depth="-0.5">
-          <div class="shop__img"><img src="/img/olleros-800.jpg" alt="Veterinaria Panda en Olleros, rooftop reacondicionado" width="800" height="1000" loading="lazy" decoding="async"></div>
-          <figcaption><span class="work__spec">Comercio · Reacondicionamiento</span><h3>Veterinaria Panda, Olleros</h3><p>Rooftop existente puesto en marcha, conductos ajustados y climatización propia en planta alta.</p></figcaption>
-        </figure>
-      </div>
     </div>
   </section>
 
