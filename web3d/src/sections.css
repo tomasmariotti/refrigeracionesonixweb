@@ -7,15 +7,8 @@
 .sec__lead { max-width: 52ch; margin: -32px 0 48px; color: var(--muted); font-size: 18px; }
 .sec + .sec:not(.sec--ink) { border-top: 1px solid var(--hair); }
 
-/* reveal: lines rise through their masks, blocks lift a little; driven by .in (IntersectionObserver) */
-.rv .ln > span { --lv: 0; }
-.rv.in .ln > span { --lv: 1; transition: transform var(--dur-slow) var(--ease), opacity var(--dur-slow) var(--ease); }
-.rv.in .ln:nth-child(2) > span { transition-delay: 70ms; }
-.rv.in .ln:nth-child(3) > span { transition-delay: 140ms; }
-.rv.in .ln:nth-child(4) > span { transition-delay: 210ms; }
-.rv:not(:has(.ln)) { opacity: 0; transform: translate3d(0, 16px, 0); transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease); }
-.rv.in:not(:has(.ln)) { opacity: 1; transform: none; }
-.rv .ln > span { --dir: 1; }
+/* content is visible at rest (no fade-in on scroll); motion lives in the hero, two dealt moments and the hover layer */
+.sec .ln > span, .closing .ln > span { --lv: 1; }
 
 /* ---------- method: rows with a dimension line drawn under each ---------- */
 .sec--method .sec__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; }
@@ -35,11 +28,8 @@
 .works { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 40px 32px; }
 .work { margin: 0; grid-column: 8 / -1; }
 .work--lead { grid-column: 1 / span 7; grid-row: span 2; }
-.work__img { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--paper-2); clip-path: inset(0 100% 0 0); transition: clip-path var(--dur-slow) var(--ease); }
+.work__img { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--paper-2);  }
 .work--lead .work__img { aspect-ratio: 5 / 4; }
-.work__img::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 2px; background: var(--steel); opacity: 1; transition: opacity var(--dur-fast) var(--ease) var(--dur-slow); }
-.work.in .work__img { clip-path: inset(0 0 0 0); }
-.work.in .work__img::after { opacity: 0; }
 .work img { width: 100%; height: 112%; object-fit: cover; will-change: transform; }
 .work figcaption, .shop figcaption { padding-top: 18px; }
 .work h3, .shop h3 { margin: 6px 0 8px; font: 500 22px/1.25 var(--f-text); }
@@ -135,4 +125,27 @@
   .rv:not(:has(.ln)) { opacity: 1; }
   .work__img { clip-path: none; }
   .cota::before, .route::before { transform: none; }
+}
+
+/* ---------- navigation ---------- */
+.bar { grid-template-columns: auto 1fr auto; }
+.bar__nav { justify-self: center; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(243, 245, 249, .72); border: 1px solid var(--hair); }
+.bar__nav a { position: relative; padding: 9px 14px; border-radius: 999px; font: 500 14px/1 var(--f-text); color: var(--ink); text-decoration: none; transition: background-color var(--dur-fast) var(--ease); }
+.bar__nav a:hover { background: rgba(10, 15, 28, .06); }
+.bar__nav a[aria-current="true"] { background: var(--ink); color: #f3f5f9; }
+.bar__nav a:focus-visible, .bar__menu:focus-visible, .menu a:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.is-night .bar__nav { background: rgba(10, 15, 28, .35); border-color: rgba(243, 245, 249, .2); }
+.is-night .bar__nav a { color: #f3f5f9; }
+.is-solid .bar::before { opacity: 1; background: rgba(243, 245, 249, .94); border-bottom: 1px solid var(--hair); inset: 0; }
+.bar__menu { display: none; }
+.menu { position: fixed; inset: 0; z-index: 29; padding: calc(var(--bar-h) + 24px) var(--gut) 120px; background: var(--paper); }
+.menu nav { display: grid; }
+.menu a { padding: 14px 0; border-bottom: 1px solid var(--hair); font: 400 34px/1.1 var(--f-display); letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
+.menu__zone { margin: 24px 0 0; color: var(--muted); }
+@media (max-width: 1080px) { .bar__nav a { padding: 9px 10px; } }
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
+  .bar__nav { display: none; }
+  .bar__menu { display: inline-flex; justify-self: end; align-items: center; gap: 10px; min-height: 44px; padding: 0 4px 0 12px; background: none; border: 0; font: 500 15px/1 var(--f-text); color: var(--ink); cursor: pointer; }
+  .bar__menu i { position: relative; width: 22px; height: 12px; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transition: transform var(--dur-fast) var(--ease); }
+  .bar__menu[aria-expanded="true"] i { border-bottom-color: transparent; transform: translateY(5px) rotate(45deg); }
 }

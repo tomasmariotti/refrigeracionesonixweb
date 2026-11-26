@@ -47,8 +47,8 @@ a { color: inherit; }
 .btn--wa { background: var(--navy); color: #fbfcff; box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 10px 24px -14px rgba(19, 42, 82, .7); }
 .btn--wa:hover { background: var(--navy-2); }
 .btn--wa:active { transform: translateY(1px); }
-.is-final .bar .btn--wa { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(10, 15, 28, .35); }
-.is-night.is-final .bar .btn--wa { color: #f3f5f9; box-shadow: inset 0 0 0 1px rgba(243, 245, 249, .55); }
+.is-final:not(.is-solid) .bar .btn--wa { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(10, 15, 28, .35); }
+.is-night.is-final:not(.is-solid) .bar .btn--wa { color: #f3f5f9; box-shadow: inset 0 0 0 1px rgba(243, 245, 249, .55); }
 .btn:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
 .ic-wa { width: 20px; height: 20px; flex: none; }
 

@@ -249,6 +249,8 @@ gsap.ticker.add((time, deltaMs) => {
 
 O.info = () => (scene ? scene.info() : null);
 const momentY = (i) => hero.offsetTop + MOMENTS[i] * (hero.offsetHeight - innerHeight);
+// anchors anywhere on the page travel with the same curve as the hero
+O.scrollTo = (target) => { if (lenis) lenis.scrollTo(target, { duration: DUR.travel, easing: travelEase, offset: -64 }); else document.querySelector(target)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); };
 
 // page keys travel with the house curve instead of jumping a screen (Lenis only smooths the wheel)
 addEventListener("keydown", (e) => {

@@ -7,11 +7,23 @@ import "./sections.css";
 gsap.registerPlugin(ScrollTrigger);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// reveal once, a little before the element is fully in view
-const io = new IntersectionObserver((entries) => {
-  for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-}, { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
-document.querySelectorAll(".sec .rv, .closing .rv").forEach((el) => io.observe(el));
+// navigation: anchors travel with the hero curve; the bar turns solid past the hero; the current section is marked
+const root = document.documentElement, menu = document.getElementById("menu"), menuBtn = document.querySelector(".bar__menu");
+const go = (href) => (window.__onix && window.__onix.scrollTo ? window.__onix.scrollTo(href) : document.querySelector(href)?.scrollIntoView());
+const closeMenu = () => { if (!menu) return; menu.hidden = true; menuBtn.setAttribute("aria-expanded", "false"); document.body.style.overflow = ""; };
+document.querySelectorAll(".bar__nav a, .menu a, a.skip").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); closeMenu(); go(a.getAttribute("href")); }));
+menuBtn?.addEventListener("click", () => { const open = menu.hidden; menu.hidden = !open; menuBtn.setAttribute("aria-expanded", String(open)); document.body.style.overflow = open ? "hidden" : ""; if (open) menu.querySelector("a").focus(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && menu && !menu.hidden) { closeMenu(); menuBtn.focus(); } });
+const heroEl = document.getElementById("hero");
+let solidTick = false;
+const solid = () => { solidTick = false; root.classList.toggle("is-solid", heroEl.getBoundingClientRect().bottom < 80); };
+addEventListener("scroll", () => { if (!solidTick) { solidTick = true; requestAnimationFrame(solid); } }, { passive: true });
+solid();
+const links = [...document.querySelectorAll(".bar__nav a")];
+const spy = new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting) links.forEach((a) => a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + e.target.id)));
+}, { rootMargin: "-45% 0px -50% 0px" });
+links.forEach((a) => { const t = document.querySelector(a.getAttribute("href")); if (t) spy.observe(t); });
 
 // depth: photos drift inside their frames at their own rate while the page scrolls
 if (!reduced) {
