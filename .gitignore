@@ -23,6 +23,12 @@ dist-ssr
 # Superpowers brainstorming companion (ephemeral mockups)
 .superpowers/
 
+# Design checks: screenshots, browser profiles and run state (the waivers file is kept on purpose)
+shots/
+.playwright-mcp/
+.taste-skill/*
+!.taste-skill/waivers.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -33,3 +39,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# heavy verification evidence (kept locally)
+web3d/verificacion/
+.impeccable/review/

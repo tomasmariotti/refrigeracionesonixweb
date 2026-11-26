@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Refrigeraciones Onix: climatización VRV y VRF que la arquitectura no ve</title>
+<meta name="description" content="Ingeniería termomecánica para obras en CABA y GBA: cálculo de cargas, diseño coordinado con arquitectura, instalación VRV/VRF, ventilación y mantenimiento.">
+<meta name="theme-color" content="#f3f5f9">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..600&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400..500&display=swap" rel="stylesheet">
+<!-- the first frame of the scene, painted before any script: it is the page's largest image -->
+<link rel="preload" as="image" href="/posters/d-0.webp" media="(orientation: landscape)" fetchpriority="high">
+<link rel="preload" as="image" href="/posters/m-0.webp" media="(orientation: portrait)" fetchpriority="high">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<a class="skip" href="#servicios">Saltar la animación</a>
+
+<header class="bar">
+  <a class="bar__logo" href="#top" aria-label="Refrigeraciones Onix, inicio"><img src="/img/logo-onix.png" alt="Refrigeraciones Onix" width="260" height="72"></a>
+  <p class="bar__tag"><span class="bar__long">Ingeniería termomecánica · </span>CABA y GBA</p>
+  <a class="btn btn--wa" href="https://wa.me/5491169246040?text=Hola%2C%20quiero%20pedir%20presupuesto%20para%20una%20obra." target="_blank" rel="noopener"><svg class="ic-wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg><span>Consultar por WhatsApp</span></a>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero" aria-labelledby="hero-h">
+    <div class="stage">
+      <div class="posters" aria-hidden="true">
+        <picture class="poster is-on" data-i="0"><source media="(orientation: portrait)" srcset="/posters/m-0.webp"><img src="/posters/d-0.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></picture>
+        <picture class="poster" data-i="1"><source media="(orientation: portrait)" data-srcset="/posters/m-1.webp"><img data-src="/posters/d-1.webp" alt="" width="1600" height="900" decoding="async"></picture>
+        <picture class="poster" data-i="2"><source media="(orientation: portrait)" data-srcset="/posters/m-2.webp"><img data-src="/posters/d-2.webp" alt="" width="1600" height="900" decoding="async"></picture>
+        <picture class="poster" data-i="3"><source media="(orientation: portrait)" data-srcset="/posters/m-3.webp"><img data-src="/posters/d-3.webp" alt="" width="1600" height="900" decoding="async"></picture>
+        <picture class="poster" data-i="4"><source media="(orientation: portrait)" data-srcset="/posters/m-4.webp"><img data-src="/posters/d-4.webp" alt="" width="1600" height="900" decoding="async"></picture>
+      </div>
+      <canvas class="scene" aria-hidden="true"></canvas>
+      <div class="scrim" aria-hidden="true"></div>
+
+      <!-- labels pinned to points of the model; drawn as a section drawing's callouts -->
+      <div class="labels" aria-hidden="true">
+        <span class="label" data-anchor="unit"><i></i>Unidad interior · 24 cm de alto</span>
+        <span class="label" data-anchor="duct"><i></i>Conducto al difusor</span>
+        <span class="label" data-anchor="slot"><i></i>Difusor lineal</span>
+        <span class="label label--dim" data-anchor="plenum">Pleno técnico 40 cm</span>
+        <span class="label label--dim" data-anchor="board">Placa de yeso 12,5 mm</span>
+        <span class="label label--dim" data-anchor="slab">Losa 18 cm</span>
+        <span class="label label--dim label--left" data-anchor="unitdim">Unidad 24 cm</span>
+        <span class="label label--dim label--ref" data-anchor="ref">Corte A-A · medidas de referencia</span>
+        <span class="label" data-anchor="copper"><i></i>Cobre a la unidad exterior</span>
+      </div>
+
+      <div class="copy">
+        <div class="moment" data-m="0">
+          <h1 id="hero-h" class="display"><span class="ln"><span>Climatización VRV</span></span> <span class="ln"><span>que la arquitectura</span></span> <span class="ln"><span>no ve.</span></span></h1>
+          <p class="meta">Diseño, cálculo e instalación para arquitectos, desarrolladoras y constructoras.</p>
+        </div>
+        <div class="moment" data-m="1">
+          <p class="statement"><span class="ln"><span>Arriba del cielorraso:</span></span> <span class="ln"><span>la unidad, el conducto</span></span> <span class="ln"><span>y el cobre.</span></span></p>
+        </div>
+        <div class="moment" data-m="2">
+          <p class="statement"><span class="ln"><span>Calculado antes</span></span> <span class="ln"><span>de construir.</span></span></p>
+          <p class="meta">Cargas térmicas, caudales y recorridos, coordinados con arquitectura y estructura.</p>
+        </div>
+        <div class="moment" data-m="3">
+          <p class="statement"><span class="ln"><span>El aire llega</span></span> <span class="ln"><span>a cada rincón.</span></span> <span class="ln"><span class="muted">El equipo, a&nbsp;ninguna vista.</span></span></p>
+        </div>
+        <div class="moment" data-m="4">
+          <p class="statement"><span class="ln"><span>VRV y VRF</span></span> <span class="ln"><span>coordinados con su obra.</span></span></p>
+          <ul class="facts">
+            <li><span class="facts__k">Zona</span>CABA y GBA</li>
+            <li><span class="facts__k">Ingeniería</span>Propia, del cálculo a la puesta en marcha</li>
+            <li><span class="facts__k">Obra</span>Coordinación con arquitectura desde el anteproyecto</li>
+          </ul>
+          <a class="btn btn--wa moment__cta" href="https://wa.me/5491169246040?text=Hola%2C%20quiero%20pedir%20presupuesto%20para%20una%20obra." target="_blank" rel="noopener"><svg class="ic-wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg><span>Pedir presupuesto por WhatsApp</span></a>
+        </div>
+      </div>
+
+      <nav class="steps" aria-label="Momentos del recorrido">
+        <ol>
+          <li><button type="button">Ambiente</button></li>
+          <li><button type="button">Pleno</button></li>
+          <li><button type="button">Corte</button></li>
+          <li><button type="button">Aire</button></li>
+          <li><button type="button">Obra</button></li>
+        </ol>
+      </nav>
+
+      <div class="loader" role="status" aria-live="polite">
+        <span class="loader__label">Cargando escena 3D</span>
+        <span class="loader__pct">0%</span>
+        <span class="loader__bar"><i></i></span>
+      </div>
+      <p class="cue" aria-hidden="true"><i></i>Deslice para ver el corte</p>
+    </div>
+  </section>
+
+  <!-- the method: four steps, each with its own dimension line, like the chain on section A-A -->
+  <section class="sec sec--method" id="servicios" aria-labelledby="servicios-h">
+    <div class="sec__in">
+      <h2 id="servicios-h" class="sec__title rv"><span class="ln"><span>No empezamos instalando equipos.</span></span> <span class="ln"><span class="muted">Empezamos entendiendo el proyecto.</span></span></h2>
+      <ol class="method">
+        <li class="rv"><span class="method__k">Ingeniería y cálculo</span><p>Cargas térmicas, caudales y presiones, con documentación para licitación y obra.</p><i class="cota" aria-hidden="true"></i></li>
+        <li class="rv"><span class="method__k">Diseño coordinado</span><p>Planos de conductos, cañerías y salas técnicas, coordinados con arquitectura, estructura y eléctrica.</p><i class="cota" aria-hidden="true"></i></li>
+        <li class="rv"><span class="method__k">Instalación VRV/VRF y ventilación</span><p>Montaje supervisado de climatización, ventilación mecánica, extracción y renovación de aire.</p><i class="cota" aria-hidden="true"></i></li>
+        <li class="rv"><span class="method__k">Puesta en marcha y mantenimiento</span><p>Balanceo, mediciones y planes preventivos con un informe escrito en cada visita.</p><i class="cota" aria-hidden="true"></i></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- homes and buildings: one large work, two beside it; each photo is revealed by a sweeping cut line -->
+  <section class="sec sec--works" id="obras" aria-labelledby="obras-h">
+    <div class="sec__in">
+      <h2 id="obras-h" class="sec__title rv"><span class="ln"><span>Viviendas y edificios.</span></span> <span class="ln"><span class="muted">Climatización y ventilación integradas a la arquitectura.</span></span></h2>
+      <div class="works">
+        <figure class="work work--lead rv">
+          <div class="work__img"><img src="/img/figueroa-alcorta-800.jpg" srcset="/img/figueroa-alcorta-800.jpg 800w, /img/figueroa-alcorta-1600.jpg 1600w" sizes="(max-width: 760px) 100vw, 58vw" alt="Interior de la Vivienda Figueroa Alcorta con el cielorraso de yeso continuo y difusores de ranura embutidos" width="1600" height="1067" loading="lazy" decoding="async"></div>
+          <figcaption><span class="work__spec">Vivienda · VRV</span><h3>Vivienda Figueroa Alcorta</h3><p>Equipos de baja silueta y difusores de ranura embutidos en el cielorraso de yeso, sin equipos ni rejillas a la vista.</p></figcaption>
+        </figure>
+        <figure class="work rv">
+          <div class="work__img"><img src="/img/araujo-800.jpg" srcset="/img/araujo-800.jpg 800w, /img/araujo-1600.jpg 1600w" sizes="(max-width: 760px) 100vw, 34vw" alt="Edificio Araujo, doce pisos con ventilación mecánica" width="1600" height="1067" loading="lazy" decoding="async"></div>
+          <figcaption><span class="work__spec">Edificio · Ventilación mecánica</span><h3>Edificio Araujo</h3><p>Extracción centralizada en palieres y un conducto por departamento para la campana, en 12 pisos.</p></figcaption>
+        </figure>
+        <figure class="work rv">
+          <div class="work__img"><img src="/img/vivienda-eco-800.jpg" srcset="/img/vivienda-eco-800.jpg 800w, /img/vivienda-eco-1600.jpg 1600w" sizes="(max-width: 760px) 100vw, 34vw" alt="Vivienda ECO en Recoleta, estructura de madera con el sistema de climatización oculto" width="1600" height="1067" loading="lazy" decoding="async"></div>
+          <figcaption><span class="work__spec">Vivienda en madera · VRV</span><h3>Vivienda ECO, Recoleta</h3><p>Conductos coordinados con la estructura de madera y la aislación, con todo el sistema oculto.</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- the firm: ink ground, one statement, four commitments on a title-block grid -->
+  <section class="sec sec--ink" id="nosotros" aria-labelledby="nosotros-h">
+    <div class="sec__in">
+      <h2 id="nosotros-h" class="sec__label rv">Nosotros</h2>
+      <p class="statement-xl rv"><span class="ln"><span>Trabajamos como un estudio técnico:</span></span> <span class="ln"><span>relevamos, calculamos, documentamos</span></span> <span class="ln"><span>y ejecutamos con un mismo responsable</span></span> <span class="ln"><span class="dim">de principio a fin, sin intermediarios comerciales.</span></span></p>
+      <ul class="block">
+        <li class="rv"><h3>Metodología antes que improvisación</h3><p>No se avanza a la instalación sin cálculo, documentación y criterios acordados con el cliente.</p></li>
+        <li class="rv"><h3>Responsabilidad sobre el resultado</h3><p>Asumimos el sistema completo. Si algo no rinde como fue proyectado, lo revisamos y lo corregimos.</p></li>
+        <li class="rv"><h3>Un interlocutor técnico</h3><p>Seguimiento directo por proyecto, con la misma persona desde la primera visita.</p></li>
+        <li class="rv"><h3>Transparencia técnica</h3><p>Explicamos por qué elegimos cada solución, qué alternativas hay y su costo operativo.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- shops: a staggered strip, each photo drifting at its own depth while the page scrolls -->
+  <section class="sec sec--shops" id="obras-comercios" aria-labelledby="comercios-h">
+    <div class="sec__in">
+      <h2 id="comercios-h" class="sec__title rv"><span class="ln"><span>Locales comerciales.</span></span> <span class="ln"><span class="muted">Extracción, ventilación y reacondicionamiento.</span></span></h2>
+      <div class="shops">
+        <figure class="shop rv" data-depth="-1">
+          <div class="shop__img"><img src="/img/lavadero-mauro-800.jpg" alt="Lavadero Mauro con conductos de extracción aislados" width="800" height="1000" loading="lazy" decoding="async"></div>
+          <figcaption><span class="work__spec">Comercio · Extracción</span><h3>Lavadero Mauro</h3><p>Extracción motorizada del aire caliente de las lavadoras, con conductos aislados para evitar la condensación.</p></figcaption>
+        </figure>
+        <figure class="shop rv" data-depth="1">
+          <div class="shop__img"><img src="/img/veterinaria-panda-800.jpg" alt="Veterinaria Panda en Recoleta, climatización y ventilación del local" width="800" height="1000" loading="lazy" decoding="async"></div>
+          <figcaption><span class="work__spec">Comercio · Climatización y ventilación</span><h3>Veterinaria Panda, Recoleta</h3><p>Dos multisplit con extracción e inyección independientes para el confort del local todo el día.</p></figcaption>
+        </figure>
+        <figure class="shop rv" data-depth="-0.5">
+          <div class="shop__img"><img src="/img/olleros-800.jpg" alt="Veterinaria Panda en Olleros, rooftop reacondicionado" width="800" height="1000" loading="lazy" decoding="async"></div>
+          <figcaption><span class="work__spec">Comercio · Reacondicionamiento</span><h3>Veterinaria Panda, Olleros</h3><p>Rooftop existente puesto en marcha, conductos ajustados y climatización propia en planta alta.</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- questions: a drawing schedule; the heading stays while the list scrolls -->
+  <section class="sec sec--faq" id="faq" aria-labelledby="faq-h">
+    <div class="sec__in faq">
+      <div class="faq__head">
+        <h2 id="faq-h" class="sec__title rv"><span class="ln"><span>Preguntas frecuentes</span></span></h2>
+        <p class="sec__lead rv">Lo que suelen consultarnos estudios y constructoras antes de escribirnos.</p>
+      </div>
+      <div class="faq__list">
+        <details class="rv"><summary>¿En qué zona trabajan?</summary><p>En la Ciudad de Buenos Aires y el Gran Buenos Aires, en obra nueva y en readecuación de instalaciones existentes.</p></details>
+        <details class="rv"><summary>¿Qué necesitan para cotizar?</summary><p>Los planos de arquitectura, la superficie y la etapa de la obra. Con eso preparamos una primera lectura técnica y coordinamos la visita.</p></details>
+        <details class="rv"><summary>¿En qué momento conviene que intervengan?</summary><p>Cuanto antes, mejor. En el anteproyecto se resuelven espacios técnicos, recorridos y previsiones eléctricas sin modificar lo construido.</p></details>
+        <details class="rv"><summary>¿Qué incluye la ingeniería?</summary><p>Cálculo de cargas térmicas, definición del sistema, caudales y presiones, esquemas de conductos y cañerías, sala técnica y documentación para obra.</p></details>
+        <details class="rv"><summary>¿Cómo realizan el mantenimiento?</summary><p>Con planes de alcance y frecuencia definidos por escrito. Cada visita deja un informe con mediciones, tareas y recomendaciones.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- the quote: three steps on one line that draws itself, then the form that writes the WhatsApp message -->
+  <section class="sec sec--quote" id="contacto" aria-labelledby="contacto-h">
+    <div class="sec__in">
+      <h2 id="contacto-h" class="sec__title rv"><span class="ln"><span>Presupuesto para su obra</span></span></h2>
+      <p class="sec__lead rv">Cuéntenos el tipo de instalación, la etapa en la que se encuentra y el objetivo del espacio. Le respondemos con una primera lectura técnica y los pasos siguientes.</p>
+      <ol class="route rv">
+        <li><b>Nos cuenta la obra</b><span>Por WhatsApp o con este formulario, con los planos si los tiene.</span></li>
+        <li><b>Primera lectura técnica</b><span>Le respondemos con criterios, alcances y los pasos siguientes.</span></li>
+        <li><b>Visita a la obra</b><span>Coordinamos el relevamiento para cotizar sobre datos reales.</span></li>
+      </ol>
+      <div class="quote">
+        <form class="qform rv" id="form-presupuesto" action="https://api.whatsapp.com/send" method="get" target="_blank" novalidate>
+          <input type="hidden" name="phone" value="5491169246040">
+          <input type="hidden" name="text" value="Hola, quiero pedir presupuesto para una obra.">
+          <div class="field field--full"><label for="f-nombre">Nombre</label><input id="f-nombre" type="text" autocomplete="name" required aria-describedby="f-nombre-err"><p class="field__err" id="f-nombre-err" hidden>Escriba su nombre o el de su estudio.</p></div>
+          <div class="field"><label for="f-obra">Tipo de obra</label><select id="f-obra" required aria-describedby="f-obra-err"><option value="">Elegir</option><option>Vivienda</option><option>Edificio</option><option>Local u oficina</option><option>Industria</option><option>Mantenimiento</option></select><p class="field__err" id="f-obra-err" hidden>Elija el tipo de obra.</p></div>
+          <div class="field"><label for="f-etapa">Etapa</label><select id="f-etapa" required aria-describedby="f-etapa-err"><option value="">Elegir</option><option>Anteproyecto</option><option>Proyecto</option><option>Obra en curso</option><option>Instalación existente</option></select><p class="field__err" id="f-etapa-err" hidden>Elija la etapa de la obra.</p></div>
+          <div class="field field--full"><label for="f-mensaje">Mensaje</label><textarea id="f-mensaje" rows="4" required aria-describedby="f-mensaje-err"></textarea><p class="field__err" id="f-mensaje-err" hidden>Cuéntenos en pocas palabras qué necesita.</p></div>
+          <div class="field--full qform__foot"><button class="btn btn--wa" type="submit"><svg class="ic-wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg><span>Consultar por WhatsApp</span></button><p class="qform__note">Al enviar se abre WhatsApp con sus datos ya escritos, listo para mandar.</p><p class="qform__status" role="status" aria-live="polite"></p></div>
+        </form>
+        <ul class="contact rv">
+          <li><span class="contact__k">WhatsApp</span><a href="https://wa.me/5491169246040?text=Hola%2C%20quiero%20pedir%20presupuesto%20para%20una%20obra." target="_blank" rel="noopener">+54 9 11 6924 6040</a></li>
+          <li><span class="contact__k">Teléfono</span><a href="tel:+541169246040">+54 11 6924 6040</a></li>
+          <li><span class="contact__k">Correo</span><a href="mailto:martin@estudionix.com">martin@estudionix.com</a></li>
+          <li><span class="contact__k">Zona</span><span>CABA y GBA</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="closing" aria-labelledby="close-h">
+  <div class="sec__in closing__in">
+    <h2 id="close-h" class="closing__title rv"><span class="ln"><span>Conversemos sobre su proyecto</span></span> <span class="ln"><span>antes de definir equipos.</span></span></h2>
+    <a class="btn btn--light rv" href="https://wa.me/5491169246040?text=Hola%2C%20quiero%20pedir%20presupuesto%20para%20una%20obra." target="_blank" rel="noopener"><svg class="ic-wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg><span>Consultar por WhatsApp</span></a>
+    <div class="closing__legal"><img src="/img/logo-onix.png" alt="Refrigeraciones Onix" width="260" height="72" loading="lazy"><span>Ingeniería termomecánica, climatización VRV/VRF y ventilación para obras de arquitectura · CABA y GBA</span><span>© 2026 Refrigeraciones Onix</span></div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Acción rápida">
+  <a class="btn btn--wa" href="https://wa.me/5491169246040?text=Hola%2C%20quiero%20pedir%20presupuesto%20para%20una%20obra." target="_blank" rel="noopener"><svg class="ic-wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg><span>Consultar por WhatsApp</span></a>
+</nav>
+
+<script type="module" src="/src/main.js"></script>
+<script type="module" src="/src/sections.js"></script>
+</body>
+</html>

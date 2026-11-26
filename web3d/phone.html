@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba: hero en celular (390 × 844)</title>
+<!-- dev-only harness: the hero inside a 390×844 frame, scaled to fit the preview pane, for full-screen phone captures -->
+<style>
+  html, body { margin: 0; height: 100%; background: #1a1d24; overflow: hidden; }
+  .wrap { position: absolute; left: 50%; top: 0; transform-origin: top center; }
+  iframe { display: block; width: 390px; height: 844px; border: 0; background: #f3f5f9; }
+</style>
+</head>
+<body>
+<div class="wrap"><iframe id="ph" src="/"></iframe></div>
+<script>
+  const wrap = document.querySelector(".wrap");
+  const fit = () => { const s = Math.min(1, innerHeight / 844); wrap.style.transform = `translateX(-50%) scale(${s})`; };
+  fit(); addEventListener("resize", fit);
+  window.ph = () => document.getElementById("ph").contentWindow;
+</script>
+</body>
+</html>
