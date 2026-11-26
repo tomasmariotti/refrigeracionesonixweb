@@ -38,6 +38,10 @@
 /* the drawing draws itself as it crosses the screen: outlines, then dimensions, then lettering */
 .dl { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--g, 1)); }
 .dg--labels, .dg--table, .dg--notes { opacity: var(--g, 1); }
+/* dimensional-drawing-motion rules: dashed lines fade (the dash trick would erase their pattern), fills follow their strokes */
+.dw-phantom.dl { stroke-dasharray: 10 4 2 4; stroke-dashoffset: 0; opacity: var(--g, 1); }
+.dw-center.dl { stroke-dasharray: 14 3 2 3; stroke-dashoffset: 0; opacity: var(--g, 1); }
+.dw-hug.dl, .dw-cut.dl, .dw-slot.dl { fill-opacity: clamp(0, calc((var(--g, 1) - .55) / .45), 1); }
 .method { grid-column: 9 / -1; list-style: none; margin: 0; padding: 0; counter-reset: m; border-top: 2px solid var(--ink); }
 .method li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 12px; padding: 24px 0; border-bottom: 1px solid var(--hair); counter-increment: m; }
 .method li::before { content: counter(m, decimal-leading-zero); grid-row: span 2; font: 500 13px/1.6 var(--f-mono); color: var(--steel-ink); }
