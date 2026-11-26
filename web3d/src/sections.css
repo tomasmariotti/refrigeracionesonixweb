@@ -23,19 +23,28 @@
 @media (max-width: 760px) { .value__points { grid-template-columns: minmax(0, 1fr); gap: 28px; } .value__points li { margin: 0; padding-right: 0; } }
 @media (prefers-reduced-motion: reduce) { .value__line .w { color: var(--ink); } }
 
-/* ---------- method: rows with a dimension line drawn under each ---------- */
-.sec--method .sec__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; }
-.sec--method .sec__title { grid-column: 1 / span 6; position: sticky; top: 120px; align-self: start; }
-.method { grid-column: 7 / -1; list-style: none; margin: 0; padding: 0; counter-reset: m; }
-.method li { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 16px; padding: 28px 0 32px; counter-increment: m; }
+/* ---------- services: the drawing beside the four services ---------- */
+.services { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: start; }
+.dwg { grid-column: 1 / span 7; margin: 0; padding: 20px; background: #fff; border: 1px solid var(--hair); border-radius: 12px; }
+.dwg__svg { display: block; width: 100%; height: auto; font-family: var(--f-text); fill: var(--ink); }
+.dw-obj, .dw-hug, .dw-cut, .dw-slot, .dw-dim, .dw-ext, .dw-phantom, .dw-center, .dw-rule { fill: none; stroke: var(--ink); }
+.dw-obj { stroke-width: 1.6; } .dw-hug { stroke-width: 1.4; fill: #e7e9ed; } .dw-cut { stroke-width: 1.2; fill: url(#hx); } .dw-thin { stroke-width: .8; }
+.dw-slot { fill: var(--ink); stroke-width: .6; } .dw-dim { stroke-width: .7; } .dw-ext { stroke-width: .55; } .dw-rule { stroke-width: .8; }
+.dw-phantom { stroke-width: 1; stroke-dasharray: 10 4 2 4; } .dw-center { stroke-width: .6; stroke-dasharray: 14 3 2 3; }
+.dw-code { font-family: var(--f-mono); font-weight: 500; } .dw-sm { font-size: 10px; }
+.dw-cap { font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; fill: #3b414c; }
+.dw-title { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; } .dw-sub { font-size: 9.5px; fill: #5b616c; }
+.dw-nb { font-family: var(--f-mono); font-size: 10px; } .dwg__svg text { paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+/* the drawing draws itself as it crosses the screen: outlines, then dimensions, then lettering */
+.dl { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--g, 1)); }
+.dg--labels, .dg--table, .dg--notes { opacity: var(--g, 1); }
+.method { grid-column: 9 / -1; list-style: none; margin: 0; padding: 0; counter-reset: m; border-top: 2px solid var(--ink); }
+.method li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 12px; padding: 24px 0; border-bottom: 1px solid var(--hair); counter-increment: m; }
 .method li::before { content: counter(m, decimal-leading-zero); grid-row: span 2; font: 500 13px/1.6 var(--f-mono); color: var(--steel-ink); }
-.method__k { font: 500 20px/1.3 var(--f-text); }
-.method p { margin: 0; color: var(--muted); max-width: 46ch; }
-.cota { position: absolute; left: 0; right: 0; bottom: 0; height: 9px; }
-.cota::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 1px; background: var(--steel); transform-origin: left; transform: scaleX(0); transition: transform var(--dur-slow) var(--ease) 120ms; }
-.cota::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, transparent 45%, var(--steel-ink) 45% 55%, transparent 55%) left / 9px 9px no-repeat, linear-gradient(135deg, transparent 45%, var(--steel-ink) 45% 55%, transparent 55%) right / 9px 9px no-repeat; opacity: 0; transition: opacity var(--dur-base) var(--ease) var(--dur-base); }
-.in .cota::before { transform: scaleX(1); }
-.in .cota::after { opacity: 1; }
+.method__k { font: 500 19px/1.3 var(--f-text); }
+.method p { margin: 0; color: var(--muted); }
+@media (max-width: 1024px) { .dwg, .method { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .dwg { padding: 8px; overflow-x: auto; } .dwg__svg { min-width: 560px; } }
 
 /* ---------- works: a lead photo and two beside it; the cut line sweeps the photo open ---------- */
 .works { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 40px 32px; }
@@ -119,9 +128,8 @@
 
 /* ---------- phone ---------- */
 @media (max-width: 760px) {
-  .sec--method .sec__in, .works, .faq, .quote { grid-template-columns: minmax(0, 1fr); }
-  .sec--method .sec__title, .method, .work, .work--lead, .faq__head, .faq__list, .qform, .contact { grid-column: 1; grid-row: auto; }
-  .sec--method .sec__title, .faq__head { position: static; }
+    .work, .work--lead, .faq__head, .faq__list, .qform, .contact { grid-column: 1; grid-row: auto; }
+  .faq__head { position: static; }
   .block, .shops, .route { grid-template-columns: minmax(0, 1fr); }
   .block li { border-right: 0; margin-right: 0; padding-right: 0; border-bottom: 1px solid rgba(243, 245, 249, .12); }
   .shop:nth-child(n) { margin-top: 0; }

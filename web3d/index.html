@@ -116,16 +116,89 @@
     </div>
   </section>
 
-  <!-- the method: four steps, each with its own dimension line, like the chain on section A-A -->
-  <section class="sec sec--method" id="servicios" aria-labelledby="servicios-h">
+  <!-- services: a dimensional drawing of the low-profile unit in its plenum (codes on the drawing, values in the table), beside the four services -->
+  <section class="sec sec--services" id="servicios" aria-labelledby="servicios-h">
     <div class="sec__in">
-      <h2 id="servicios-h" class="sec__title rv"><span class="ln"><span>No empezamos instalando equipos.</span></span> <span class="ln"><span class="muted">Empezamos entendiendo el proyecto.</span></span></h2>
-      <ol class="method">
-        <li class="rv"><span class="method__k">Ingeniería y cálculo</span><p>Cargas térmicas, caudales y presiones, con documentación para licitación y obra.</p><i class="cota" aria-hidden="true"></i></li>
-        <li class="rv"><span class="method__k">Diseño coordinado</span><p>Planos de conductos, cañerías y salas técnicas, coordinados con arquitectura, estructura y eléctrica.</p><i class="cota" aria-hidden="true"></i></li>
-        <li class="rv"><span class="method__k">Instalación VRV/VRF y ventilación</span><p>Montaje supervisado de climatización, ventilación mecánica, extracción y renovación de aire.</p><i class="cota" aria-hidden="true"></i></li>
-        <li class="rv"><span class="method__k">Puesta en marcha y mantenimiento</span><p>Balanceo, mediciones y planes preventivos con un informe escrito en cada visita.</p><i class="cota" aria-hidden="true"></i></li>
-      </ol>
+      <h2 id="servicios-h" class="sec__title"><span class="ln"><span>No empezamos instalando equipos.</span></span> <span class="ln"><span class="muted">Empezamos entendiendo el proyecto.</span></span></h2>
+      <div class="services">
+        <figure class="dwg" aria-labelledby="dwg-t">
+          <svg class="dwg__svg" viewBox="0 0 760 470" role="img" aria-labelledby="dwg-t dwg-d">
+            <title id="dwg-t">Corte A-A: unidad interior de baja silueta en un pleno de 40 cm</title>
+            <desc id="dwg-d">Losa H1 de 18 cm arriba, pleno H2 de 40 cm con la unidad H4 de 24 cm suspendida de varillas roscadas, holguras G1 de 6 cm y G2 de 10 cm, placa de yeso H3 de 12,5 mm abajo con el difusor lineal embutido y la cañería de cobre hacia la unidad exterior. Valores de referencia.</desc>
+            <defs>
+              <pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#0a0f1c" stroke-width="0.6"/></pattern>
+              <marker id="ar" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#0a0f1c"/></marker>
+            </defs>
+            <!-- notes -->
+            <g class="dg dg--notes" font-size="10.5">
+              <text x="24" y="28" class="dw-cap">Notas (salvo indicación)</text>
+              <text x="24" y="46"><tspan class="dw-nb">1</tspan>  Unidad suspendida con varilla roscada</text>
+              <text x="24" y="62"><tspan class="dw-nb">2</tspan>  Difusor lineal embutido en la placa</text>
+              <text x="24" y="78"><tspan class="dw-nb">3</tspan>  Cobre hacia la unidad exterior</text>
+              <text x="24" y="94"><tspan class="dw-nb">4</tspan>  Pleno definido con arquitectura</text>
+            </g>
+            <!-- section A-A -->
+            <g class="dg dg--solid">
+              <rect class="dl dw-cut" x="40" y="130" width="520" height="43" pathLength="1"/>
+              <line class="dl dw-obj" x1="40" y1="269" x2="560" y2="269" pathLength="1"/>
+              <rect class="dl dw-cut dw-thin" x="40" y="269" width="520" height="4" pathLength="1"/>
+              <rect class="dl dw-hug" x="200" y="188" width="264" height="58" rx="2" pathLength="1"/>
+              <rect class="dl dw-hug" x="172" y="192" width="28" height="50" pathLength="1"/>
+              <line class="dl dw-obj" x1="212" y1="173" x2="212" y2="188" pathLength="1"/>
+              <line class="dl dw-obj" x1="452" y1="173" x2="452" y2="188" pathLength="1"/>
+              <path class="dl dw-obj" d="M172 206 C 140 206, 140 232, 116 234 M172 228 C 152 228, 150 242, 132 243" pathLength="1"/>
+              <rect class="dl dw-hug" x="70" y="232" width="80" height="37" pathLength="1"/>
+              <rect class="dl dw-slot" x="98" y="269" width="6" height="4" pathLength="1"/>
+              <rect class="dl dw-slot" x="112" y="269" width="6" height="4" pathLength="1"/>
+              <path class="dl dw-obj" d="M464 214 H530 V130 M464 224 H540 V130" pathLength="1"/>
+              <path class="dl dw-phantom" d="M530 130 V102 M540 130 V102" pathLength="1"/>
+              <line class="dl dw-center" x1="332" y1="176" x2="332" y2="258" pathLength="1"/>
+            </g>
+            <!-- dimensions -->
+            <g class="dg dg--dims">
+              <line class="dl dw-ext" x1="563" y1="130" x2="618" y2="130" pathLength="1"/><line class="dl dw-ext" x1="563" y1="173" x2="618" y2="173" pathLength="1"/>
+              <line class="dl dw-ext" x1="563" y1="269" x2="618" y2="269" pathLength="1"/><line class="dl dw-ext" x1="563" y1="273" x2="618" y2="273" pathLength="1"/>
+              <line class="dl dw-dim" x1="608" y1="130" x2="608" y2="173" marker-start="url(#ar)" marker-end="url(#ar)" pathLength="1"/>
+              <line class="dl dw-dim" x1="608" y1="173" x2="608" y2="269" marker-start="url(#ar)" marker-end="url(#ar)" pathLength="1"/>
+              <line class="dl dw-ext" x1="467" y1="188" x2="500" y2="188" pathLength="1"/><line class="dl dw-ext" x1="467" y1="246" x2="500" y2="246" pathLength="1"/>
+              <line class="dl dw-dim" x1="492" y1="173" x2="492" y2="188" pathLength="1"/>
+              <line class="dl dw-dim" x1="492" y1="188" x2="492" y2="246" marker-start="url(#ar)" marker-end="url(#ar)" pathLength="1"/>
+              <line class="dl dw-dim" x1="492" y1="246" x2="492" y2="269" marker-start="url(#ar)" marker-end="url(#ar)" pathLength="1"/>
+              <line class="dl dw-ext" x1="200" y1="252" x2="200" y2="306" pathLength="1"/><line class="dl dw-ext" x1="464" y1="252" x2="464" y2="306" pathLength="1"/>
+              <line class="dl dw-dim" x1="200" y1="298" x2="464" y2="298" marker-start="url(#ar)" marker-end="url(#ar)" pathLength="1"/>
+            </g>
+            <g class="dg dg--labels" font-size="11">
+              <text x="616" y="156" class="dw-code">H1</text><text x="616" y="225" class="dw-code">H2</text><text x="616" y="290" class="dw-code">H3</text>
+              <text x="498" y="185" class="dw-code dw-sm">G1</text><text x="498" y="221" class="dw-code">H4</text><text x="498" y="262" class="dw-code dw-sm">G2</text>
+              <text x="332" y="318" class="dw-code" text-anchor="middle">W1</text>
+              <text x="300" y="155" class="dw-cap" text-anchor="middle">Losa</text>
+              <text x="332" y="222" class="dw-cap" text-anchor="middle">Unidad interior</text>
+              <text x="110" y="290" class="dw-cap" text-anchor="middle">Difusor</text>
+              <text x="40" y="350" class="dw-title">Corte A-A</text>
+              <text x="40" y="366" class="dw-sub">Esquema a escala aproximada · valores de referencia</text>
+              <g class="dw-nbs"><text x="218" y="183" class="dw-nb">1</text><text x="80" y="226" class="dw-nb">2</text><text x="548" y="118" class="dw-nb">3</text><text x="248" y="262" class="dw-nb">4</text></g>
+            </g>
+            <!-- table -->
+            <g class="dg dg--table" font-size="10.5">
+              <text x="40" y="402" class="dw-cap">Código · variable · valor</text>
+              <line x1="40" y1="410" x2="720" y2="410" class="dw-rule"/>
+              <text x="40" y="428"><tspan class="dw-code">H1</tspan> losa · 18 cm</text>
+              <text x="200" y="428"><tspan class="dw-code">H2</tspan> pleno = G1 + H4 + G2 = 40 cm</text>
+              <text x="470" y="428"><tspan class="dw-code">H3</tspan> placa de yeso · 12,5 mm</text>
+              <text x="40" y="450"><tspan class="dw-code">H4</tspan> unidad · 24 cm</text>
+              <text x="200" y="450"><tspan class="dw-code">G1</tspan> holgura superior · 6 cm</text>
+              <text x="470" y="450"><tspan class="dw-code">G2</tspan> holgura inferior · 10 cm</text>
+              <text x="640" y="450"><tspan class="dw-code">W1</tspan> [TBD]</text>
+            </g>
+          </svg>
+        </figure>
+        <ol class="method">
+          <li><span class="method__k">Ingeniería y cálculo</span><p>Cargas térmicas, caudales y presiones, con documentación para licitación y obra.</p></li>
+          <li><span class="method__k">Diseño coordinado</span><p>Planos de conductos, cañerías y salas técnicas, coordinados con arquitectura, estructura y eléctrica.</p></li>
+          <li><span class="method__k">Instalación VRV/VRF y ventilación</span><p>Montaje supervisado de climatización, ventilación mecánica, extracción y renovación de aire.</p></li>
+          <li><span class="method__k">Puesta en marcha y mantenimiento</span><p>Balanceo, mediciones y planes preventivos con un informe escrito en cada visita.</p></li>
+        </ol>
+      </div>
     </div>
   </section>
 

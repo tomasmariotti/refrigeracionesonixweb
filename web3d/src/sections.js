@@ -38,6 +38,15 @@ document.querySelectorAll("[data-words]").forEach((el) => {
   } });
 });
 
+// the services drawing draws itself while it crosses the screen (scrubbed: it rests drawn under reduced motion)
+const dwg = document.querySelector(".dwg");
+if (dwg && !reduced) {
+  const groups = [[".dg--solid", 0, 0.45], [".dg--dims", 0.35, 0.75], [".dg--labels", 0.6, 0.9], [".dg--notes", 0.65, 0.95], [".dg--table", 0.7, 1]].map(([s, a, b]) => [dwg.querySelector(s), a, b]);
+  const set = (p) => groups.forEach(([g, a, b]) => g && g.style.setProperty("--g", Math.max(0, Math.min(1, (p - a) / (b - a))).toFixed(3)));
+  set(0);
+  ScrollTrigger.create({ trigger: dwg, start: "top 85%", end: "center 45%", onUpdate: (st) => set(st.progress) });
+}
+
 // depth: photos drift inside their frames at their own rate while the page scrolls
 if (!reduced) {
   document.querySelectorAll(".work img").forEach((img) => {
