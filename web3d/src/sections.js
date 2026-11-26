@@ -109,19 +109,24 @@ document.querySelectorAll(".quotes__box").forEach((box) => {
 // the form opens WhatsApp with its fields written into the message
 const form = document.getElementById("form-presupuesto");
 if (form) {
-  const status = form.querySelector(".qform__status");
+  const status = form.querySelector(".qform__status"), done = form.querySelector(".qform__done");
+  const fields = [...form.querySelectorAll("[required]")];
+  // a field speaks only after it was left or the form was sent
+  const check = (f) => {
+    const err = document.getElementById(f.getAttribute("aria-describedby")), ok = f.value.trim() !== "";
+    f.setAttribute("aria-invalid", ok ? "false" : "true"); if (err) err.hidden = ok; return ok;
+  };
+  fields.forEach((f) => { f.addEventListener("blur", () => { f.dataset.touched = "1"; check(f); }); f.addEventListener("input", () => { if (f.dataset.touched) check(f); }); });
   form.addEventListener("submit", (ev) => {
-    let bad = null;
-    for (const f of form.querySelectorAll("[required]")) {
-      const err = document.getElementById(f.getAttribute("aria-describedby"));
-      const ok = f.value.trim() !== "";
-      f.setAttribute("aria-invalid", ok ? "false" : "true");
-      if (err) err.hidden = ok;
-      if (!ok && !bad) bad = f;
-    }
-    if (bad) { ev.preventDefault(); status.textContent = "Revise los campos marcados."; bad.focus(); return; }
+    const bad = fields.filter((f) => { f.dataset.touched = "1"; return !check(f); });
+    if (bad.length) { ev.preventDefault(); status.textContent = "Revise los campos marcados."; bad[0].focus(); return; }
     const v = (id) => document.getElementById(id).value.trim();
-    form.elements.text.value = `Hola, soy ${v("f-nombre")}. Quiero pedir presupuesto para una obra.\nTipo de obra: ${v("f-obra")}\nEtapa: ${v("f-etapa")}\n${v("f-mensaje")}`;
-    status.textContent = "Abriendo WhatsApp…";
+    form.elements.text.value = `Hola, soy ${v("f-nombre")}. Quiero pedir presupuesto para una obra.
+Tipo de obra: ${v("f-obra")}
+Etapa: ${v("f-etapa")}
+${v("f-mensaje")}`;
+    status.textContent = "";
+    setTimeout(() => { form.classList.add("is-sent"); done.focus(); }, 60);
   });
+  form.querySelector(".qform__again").addEventListener("click", () => { form.reset(); fields.forEach((f) => { delete f.dataset.touched; f.removeAttribute("aria-invalid"); }); form.classList.remove("is-sent"); fields[0].focus(); });
 }

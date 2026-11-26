@@ -297,3 +297,33 @@
   .bar__menu i { position: relative; width: 22px; height: 12px; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transition: transform var(--dur-fast) var(--ease); }
   .bar__menu[aria-expanded="true"] i { border-bottom-color: transparent; transform: translateY(5px) rotate(45deg); }
 }
+/* ---------- faq: the answer opens to its measured height (pattern from a 21st accordion) ---------- */
+:root { interpolate-size: allow-keywords; }
+.faq details::details-content { height: 0; overflow: clip; transition: height var(--dur-base) var(--ease), content-visibility var(--dur-base) allow-discrete; }
+.faq details[open]::details-content { height: auto; }
+
+/* ---------- form: errors after leaving a field, then a confirmation that draws its check (pattern from a 21st contact form) ---------- */
+.qform.is-sent > *:not(.qform__done) { display: none; }
+.qform__done { grid-column: 1 / -1; display: none; justify-items: start; gap: 14px; padding: 12px 0; }
+.qform.is-sent .qform__done { display: grid; }
+.qform__done svg { width: 44px; height: 44px; }
+.qform__done circle { fill: none; stroke: var(--navy); stroke-width: 2; }
+.qform__done path { fill: none; stroke: var(--navy); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.qform.is-sent .qform__done path { animation: drawcheck var(--dur-slow) var(--ease) .15s forwards; }
+@keyframes drawcheck { to { stroke-dashoffset: 0; } }
+.qform__done h3 { margin: 0; font: 400 28px/1.15 var(--f-display); letter-spacing: -.02em; }
+.qform__done p { margin: 0; color: var(--muted); max-width: 46ch; }
+.qform__again { min-height: 44px; padding: 0; background: none; border: 0; font: 500 15px/1 var(--f-text); color: var(--navy); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .qform__done path { stroke-dashoffset: 0; animation: none; } }
+
+/* ---------- footer: contacts, sections, zone ---------- */
+.closing__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; margin-top: clamp(64px, 10vh, 112px); padding-top: 28px; border-top: 1px solid rgba(243, 245, 249, .18); }
+.closing__col { grid-column: span 3; display: grid; align-content: start; gap: 10px; font-size: 15px; }
+.closing__col:first-child { grid-column: span 6; }
+.closing__k { font: 500 12px/1 var(--f-mono); color: var(--steel); }
+.closing__col a { color: #f3f5f9; text-decoration: none; background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; transition: background-size var(--dur-fast) var(--ease); justify-self: start; }
+.closing__col a:hover { background-size: 100% 1px; }
+.closing__col span { color: #b5bcc8; }
+.closing__legal { margin-top: 40px; padding-top: 20px; }
+@media (max-width: 760px) { .closing__col, .closing__col:first-child { grid-column: 1 / -1; } }
+
