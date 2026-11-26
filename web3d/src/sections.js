@@ -25,6 +25,19 @@ const spy = new IntersectionObserver((entries) => {
 }, { rootMargin: "-45% 0px -50% 0px" });
 links.forEach((a) => { const t = document.querySelector(a.getAttribute("href")); if (t) spy.observe(t); });
 
+// dealt moment 1: the value sentence lights word by word while it crosses the middle of the screen
+document.querySelectorAll("[data-words]").forEach((el) => {
+  const words = el.textContent.trim().split(/\s+/);
+  el.setAttribute("aria-label", el.textContent.trim());
+  el.innerHTML = words.map((w) => `<span class="w" aria-hidden="true">${w}</span>`).join(" ");
+  const spans = [...el.querySelectorAll(".w")];
+  if (reduced) { spans.forEach((s) => s.classList.add("on")); return; }
+  ScrollTrigger.create({ trigger: el, start: "top 78%", end: "bottom 42%", onUpdate: (st) => {
+    const n = Math.round(st.progress * spans.length);
+    spans.forEach((s, i) => s.classList.toggle("on", i < n));
+  } });
+});
+
 // depth: photos drift inside their frames at their own rate while the page scrolls
 if (!reduced) {
   document.querySelectorAll(".work img").forEach((img) => {

@@ -10,6 +10,19 @@
 /* content is visible at rest (no fade-in on scroll); motion lives in the hero, two dealt moments and the hover layer */
 .sec .ln > span, .closing .ln > span { --lv: 1; }
 
+/* ---------- value: a type moment ---------- */
+.sec--value { padding-top: clamp(120px, 20vh, 220px); padding-bottom: clamp(96px, 16vh, 180px); }
+.value__line { margin: 0 0 clamp(64px, 10vh, 120px); max-width: 22ch; font: 400 clamp(40px, 5.6vw, 92px)/1.02 var(--f-display); letter-spacing: -.035em; text-wrap: balance; }
+.value__line .w { color: #c3c9d3; transition: color var(--dur-fast) var(--ease); }
+.value__line .w.on { color: var(--ink); }
+.value__points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.value__points li { display: grid; gap: 8px; padding: 22px 28px 0 0; margin-right: 28px; border-top: 2px solid var(--ink); }
+.value__points li:last-child { margin-right: 0; }
+.value__points b { font: 500 20px/1.25 var(--f-text); }
+.value__points span { color: var(--muted); max-width: 32ch; }
+@media (max-width: 760px) { .value__points { grid-template-columns: minmax(0, 1fr); gap: 28px; } .value__points li { margin: 0; padding-right: 0; } }
+@media (prefers-reduced-motion: reduce) { .value__line .w { color: var(--ink); } }
+
 /* ---------- method: rows with a dimension line drawn under each ---------- */
 .sec--method .sec__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; }
 .sec--method .sec__title { grid-column: 1 / span 6; position: sticky; top: 120px; align-self: start; }

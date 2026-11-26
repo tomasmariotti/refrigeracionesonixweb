@@ -64,7 +64,7 @@ if (!stillReason && !reduced) {
 }
 gsap.ticker.lagSmoothing(0);
 ScrollTrigger.create({
-  trigger: "#servicios", start: "top 80px",
+  trigger: "#valor", start: "top 80px",
   onEnter: () => { pastHero = true; root.classList.remove("is-night"); },
   onLeaveBack: () => { pastHero = false; root.classList.toggle("is-night", night); },
 });
