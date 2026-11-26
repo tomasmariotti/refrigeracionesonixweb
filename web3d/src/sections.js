@@ -96,6 +96,16 @@ if (chapters) {
   });
 }
 
+/// testimonials: chosen by hand (no rotation)
+document.querySelectorAll(".quotes__box").forEach((box) => {
+  const qs = [...box.querySelectorAll(".tq")], bs = [...box.querySelectorAll("[data-go]")];
+  bs.forEach((b) => b.addEventListener("click", () => {
+    const k = +b.dataset.go;
+    qs.forEach((q, i) => { q.hidden = i !== k; q.classList.toggle("is-on", i === k); });
+    bs.forEach((x, i) => x.setAttribute("aria-pressed", String(i === k)));
+  }));
+});
+
 // the form opens WhatsApp with its fields written into the message
 const form = document.getElementById("form-presupuesto");
 if (form) {

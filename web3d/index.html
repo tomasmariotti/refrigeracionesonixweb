@@ -300,10 +300,47 @@
     </div>
   </section>
 
+  <!-- figures: a navy band, only verifiable numbers; each tile names its source and the figure rises on hover or focus (pattern from a 21st stats component) -->
+  <section class="sec sec--figures" id="cifras" aria-labelledby="cifras-h">
+    <div class="sec__in">
+      <h2 id="cifras-h" class="sec__label">En números</h2>
+      <ul class="figures">
+        <li tabindex="0"><span class="fig__n">12</span><span class="fig__u">pisos</span><span class="fig__src">Edificio Araujo · ventilación mecánica por departamento</span></li>
+        <li tabindex="0"><span class="fig__n">6</span><span class="fig__u">obras</span><span class="fig__src">Documentadas en esta página, de viviendas a locales</span></li>
+        <li tabindex="0"><span class="fig__n">1</span><span class="fig__u">responsable</span><span class="fig__src">Del cálculo a la puesta en marcha</span></li>
+        <li tabindex="0" class="fig--todo"><span class="fig__n">[DATO REAL]</span><span class="fig__u">años de trayectoria</span><span class="fig__src">A completar por el cliente</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- testimonials: one quote at a time, changed by hand; slots wait for real quotes (pattern from a 21st testimonial component) -->
+  <section class="sec sec--quotes" id="testimonios" aria-labelledby="testimonios-h">
+    <div class="sec__in quotes">
+      <h2 id="testimonios-h" class="sec__title"><span class="ln"><span>Lo que dicen</span></span> <span class="ln"><span class="muted">estudios y constructoras.</span></span></h2>
+      <div class="quotes__box">
+        <figure class="tq is-on" data-q="0">
+          <blockquote><p>[DATO REAL] Cita textual de un arquitecto sobre una obra concreta: qué resolvieron y cómo fue coordinar con Onix.</p></blockquote>
+          <figcaption><b>[DATO REAL] Nombre y apellido</b><span>[DATO REAL] Estudio · Obra</span></figcaption>
+        </figure>
+        <figure class="tq" data-q="1" hidden>
+          <blockquote><p>[DATO REAL] Cita de una desarrolladora o constructora sobre plazos, documentación o coordinación en obra.</p></blockquote>
+          <figcaption><b>[DATO REAL] Nombre y apellido</b><span>[DATO REAL] Empresa · Obra</span></figcaption>
+        </figure>
+        <figure class="tq" data-q="2" hidden>
+          <blockquote><p>[DATO REAL] Cita de un cliente de local comercial sobre el reacondicionamiento o el mantenimiento.</p></blockquote>
+          <figcaption><b>[DATO REAL] Nombre y apellido</b><span>[DATO REAL] Comercio · Obra</span></figcaption>
+        </figure>
+        <div class="quotes__nav" role="group" aria-label="Elegir testimonio">
+          <button type="button" aria-pressed="true" data-go="0">01</button><button type="button" aria-pressed="false" data-go="1">02</button><button type="button" aria-pressed="false" data-go="2">03</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- the firm: ink ground, one statement, four commitments on a title-block grid -->
   <section class="sec sec--ink" id="nosotros" aria-labelledby="nosotros-h">
     <div class="sec__in">
-      <h2 id="nosotros-h" class="sec__label rv">Nosotros</h2>
+      <div class="firm__who"><div class="firm__photo" role="img" aria-label="Espacio para la foto del ingeniero responsable"><span>[DATO REAL] Foto del ingeniero responsable</span></div><div><h2 id="nosotros-h" class="sec__label">Nosotros</h2><p class="firm__name">[DATO REAL] Nombre del ingeniero · matrícula</p></div></div>
       <p class="statement-xl rv"><span class="ln"><span>Trabajamos como un estudio técnico:</span></span> <span class="ln"><span>relevamos, calculamos, documentamos</span></span> <span class="ln"><span>y ejecutamos con un mismo responsable</span></span> <span class="ln"><span class="dim">de principio a fin, sin intermediarios comerciales.</span></span></p>
       <ul class="block">
         <li class="rv"><h3>Metodología antes que improvisación</h3><p>No se avanza a la instalación sin cálculo, documentación y criterios acordados con el cliente.</p></li>
