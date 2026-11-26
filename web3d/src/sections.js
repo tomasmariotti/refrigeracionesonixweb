@@ -47,6 +47,36 @@ if (dwg && !reduced) {
   ScrollTrigger.create({ trigger: dwg, start: "top 85%", end: "center 45%", onUpdate: (st) => set(st.progress) });
 }
 
+/// process: the conversation plays the four steps in a loop while on screen; pausable; reduced motion shows the finished thread
+const proc = document.querySelector(".sec--process");
+if (proc) {
+  const msgs = [...proc.querySelectorAll(".msg")], steps = [...proc.querySelectorAll(".steps4 li")], btn = proc.querySelector(".process__pause");
+  // each beat: [messages shown up to data-at, active step, hold in ms]
+  const beats = [[0, 0, 2600], [1, 1, 1500], [2, 1, 3000], [3, 2, 2200], [4, 2, 2600], [5, 3, 3800]];
+  let i = 0, timer = 0, paused = false, visible = false;
+  const show = (k) => {
+    const [at, st] = beats[k];
+    msgs.forEach((m) => { const a = +m.dataset.at; m.classList.toggle("off", m.classList.contains("msg--typing") ? a !== at : a > at); });
+    steps.forEach((s, n) => s.classList.toggle("on", n === st));
+  };
+  const tick = () => { show(i); timer = setTimeout(() => { i = (i + 1) % beats.length; if (visible && !paused) tick(); }, beats[i][2]); };
+  if (reduced) {
+    msgs.forEach((m) => m.classList.toggle("off", m.classList.contains("msg--typing")));
+    steps.forEach((s) => s.classList.add("on"));
+  } else {
+    proc.classList.add("is-playing");
+    show(beats.length - 1);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; clearTimeout(timer); if (visible && !paused) { i = 0; tick(); } }, { threshold: 0.35 }).observe(proc);
+    btn.addEventListener("click", () => {
+      paused = !paused;
+      btn.setAttribute("aria-pressed", String(paused));
+      btn.textContent = paused ? "Reanudar animación" : "Pausar animación";
+      clearTimeout(timer);
+      if (!paused && visible) tick();
+    });
+  }
+}
+
 // depth: photos drift inside their frames at their own rate while the page scrolls
 if (!reduced) {
   document.querySelectorAll(".work img").forEach((img) => {
