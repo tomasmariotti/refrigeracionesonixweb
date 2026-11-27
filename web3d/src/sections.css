@@ -43,8 +43,7 @@
 .dw-center.dl { stroke-dasharray: 14 3 2 3; stroke-dashoffset: 0; opacity: var(--g, 1); }
 .dw-hug.dl, .dw-cut.dl, .dw-slot.dl { fill-opacity: clamp(0, calc((var(--g, 1) - .55) / .45), 1); }
 .method { grid-column: 9 / -1; list-style: none; margin: 0; padding: 0; counter-reset: m; border-top: 2px solid var(--ink); }
-.method li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 12px; padding: 24px 0; border-bottom: 1px solid var(--hair); counter-increment: m; }
-.method li::before { content: counter(m, decimal-leading-zero); grid-row: span 2; font: 500 13px/1.6 var(--f-mono); color: var(--steel-ink); }
+.method li { display: grid; gap: 6px; padding: 24px 0; border-bottom: 1px solid var(--hair); }
 .method__k { font: 500 19px/1.3 var(--f-text); }
 .method p { margin: 0; color: var(--muted); }
 @media (max-width: 1024px) { .dwg, .method { grid-column: 1 / -1; } }
