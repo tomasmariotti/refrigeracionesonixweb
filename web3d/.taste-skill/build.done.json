@@ -1,0 +1,11 @@
+{
+ "page": "dist/index.html",
+ "url": null,
+ "root": "dist",
+ "kind": "service",
+ "category": "climatización VRV y VRF para obras",
+ "primary": "Consultar por WhatsApp",
+ "rounds": 3,
+ "start": "2026-11-26T19:28:32.801Z",
+ "by": "gate.mjs --start"
+}
