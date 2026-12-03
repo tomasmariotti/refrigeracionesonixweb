@@ -224,7 +224,7 @@ function watch(deltaMs) {
 }
 
 // ---------- the one loop ----------
-let hidden = false;
+let hidden = false, restBeat = false;
 document.addEventListener("visibilitychange", () => { hidden = document.hidden; });
 gsap.ticker.add((time, deltaMs) => {
   const dt = Math.min(deltaMs / 1000, 0.05);
@@ -236,7 +236,9 @@ gsap.ticker.add((time, deltaMs) => {
   if (moved || lastDrawn < 0) drawDOM(current);
   if (scene && O.mode === "3d" && heroOnScreen && !hidden) {
     if (introStart && intro < 1) intro = Math.max(0, Math.min(1, (performance.now() - introStart) / 1800));
-    if (moved || scene.animating()) {
+    // the opening's air keeps moving while the visitor reads: at rest there, every other frame is enough
+    const rest = !moved && intro >= 1 && current < 0.12 && (restBeat = !restBeat);
+    if (!rest && (moved || scene.animating())) {
       scene.update(current, time, intro);
       scene.render();
       placeLabels();

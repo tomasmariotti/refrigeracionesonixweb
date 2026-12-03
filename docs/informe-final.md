@@ -33,6 +33,8 @@
 - Dominio definitivo (para metadatos y sitemap).
 
 ## 4. Cómo publicar
+> Actualizado el 2026-12-03: seguir [publicar.md](publicar.md). `vercel.json` ya compila `web3d/`, así que Root Directory queda vacío.
+
 1. `cd web3d` → `npm install` → `npm run build` (genera `web3d/dist`).
 2. En Vercel: nuevo proyecto desde el repositorio, **Root Directory** `web3d`, framework **Vite**, build `npm run build`, output `dist`.
 3. Conectar el dominio y revisar en un celular real de gama media (fps y carga).

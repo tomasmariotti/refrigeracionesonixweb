@@ -21,12 +21,12 @@ const CUT = { from: 3.0, to: -1.32 };
 // camera script: five keyframes, one per moment (landscape framing; portrait is derived in frame())
 const KF = {
   pos: [[-1.25, 1.45, 2.8], [-0.2, 1.45, 2.7], [2.15, 2.62, 12.0], [2.7, 1.45, 0.95], [-0.5, 1.45, 2.9]],
-  tgt: [[1.35, 1.92, -3.0], [1.25, 2.9, -0.2], [2.15, 2.62, 0.0], [-1.5, 2.3, 0.85], [0.95, 1.85, -3.0]],
+  tgt: [[1.35, 2.22, -3.0], [1.25, 2.9, -0.2], [2.15, 2.62, 0.0], [-1.5, 2.3, 0.85], [0.95, 1.85, -3.0]],
   fov: [44, 56, 18, 56, 50],
 };
 const KFP = {
   pos: [[-0.9, 1.45, 2.85], [0.1, 1.45, 2.6], [2.7, 2.62, 12.0], [2.7, 1.45, 0.95], [-1.6, 1.45, 2.85]],
-  tgt: [[1.3, 1.95, -3.0], [1.4, 2.85, -0.2], [2.7, 2.62, 0.0], [-1.5, 3.1, 0.5], [1.8, 1.85, -1.4]],
+  tgt: [[0.6, 2.72, -3.0], [1.4, 2.85, -0.2], [2.7, 2.62, 0.0], [-1.5, 3.1, 0.5], [1.8, 1.85, -1.4]],
   fov: [70, 72, 21, 78, 70],
 };
 
@@ -379,9 +379,10 @@ reflectedLight.indirectDiffuse *= fao * fday; reflectedLight.directDiffuse *= fd
   const flexA = flexDuct([[0.9, 2.78, 0.38], [0.6, 2.79, 0.36], [0.44, 2.77, 0.02], [0.45, 2.745, -0.45], [0.45, 2.73, -0.74]], 0.1);
   const flexB = flexDuct([[0.9, 2.78, 0.72], [0.4, 2.8, 0.73], [-0.45, 2.785, 0.46], [-0.73, 2.75, -0.2], [-0.75, 2.73, -0.74]], 0.1);
   plenum.add(new THREE.Mesh(merge([flexA.g, flexB.g]), M.foil));
-  // linear slot diffuser flush with the ceiling: aluminium frame, two black slots
+  // linear slot diffuser flush with the ceiling: a fine shadow line, aluminium frame, two black slots
+  plenum.add(new THREE.Mesh(quadDown(-1.868, 1.268, -0.983, -0.817, CH - 0.001), M.gap));
   plenum.add(new THREE.Mesh(box(-1.85, 1.25, CH - 0.0012, CH + 0.004, -0.965, -0.835), M.alu));
-  plenum.add(new THREE.Mesh(merge([quadDown(-1.82, 1.22, -0.935, -0.912, CH - 0.0016), quadDown(-1.82, 1.22, -0.888, -0.865, CH - 0.0016)]), M.slot));
+  plenum.add(new THREE.Mesh(merge([quadDown(-1.82, 1.22, -0.94, -0.91, CH - 0.0016), quadDown(-1.82, 1.22, -0.89, -0.86, CH - 0.0016)]), M.slot));
   // copper pair: from the unit along the right wall, up through the slab towards the outdoor unit
   const gasPath = railPath([[U.x1, 2.79, 0.66], [2.8, 2.79, 0.66], [2.8, 2.79, -2.8], [2.8, 3.78, -2.8]], 0.12);
   const liqPath = railPath([[U.x1, 2.74, 0.76], [2.86, 2.74, 0.76], [2.86, 2.74, -2.86], [2.86, 3.78, -2.86]], 0.1);

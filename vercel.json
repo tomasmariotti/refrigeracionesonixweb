@@ -1,3 +1,6 @@
 {
-  "framework": "vite"
+  "framework": null,
+  "installCommand": "cd web3d && npm ci",
+  "buildCommand": "cd web3d && npm run build",
+  "outputDirectory": "web3d/dist"
 }

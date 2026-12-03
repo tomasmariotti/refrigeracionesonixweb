@@ -61,7 +61,7 @@ export function channels(p) {
     // the copper lights from the unit up to the roof
     copper: range(p, 0.36, 0.54),
     copperOn: ease.smooth(range(p, 0.34, 0.4)) * (1 - ease.smooth(range(p, 0.58, 0.64))),
-    // air from the slot
-    air: ease.out(range(p, 0.58, 0.7)) * (1 - ease.smooth(range(p, 0.84, 0.9))),
+    // air from the slot: already breathing in the opening frame (it draws back before the cut), and again for moment 3
+    air: Math.max(0.86 * (1 - ease.smooth(range(p, 0.03, 0.11))), ease.out(range(p, 0.58, 0.7)) * (1 - ease.smooth(range(p, 0.84, 0.9)))),
   };
 }

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://refrigeracionesonix.com.ar/sitemap.xml
