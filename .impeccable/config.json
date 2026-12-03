@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "web3d/index.html"
+        ],
+        "createdAt": "2026-12-03T21:19:33.867Z",
+        "reason": "Claude: false positive, sizes live in web3d/src CSS; computed in browser h1 87.8px, h2 63.4px, body 17px at 1440 and h1 42.8px, h2 36px, body 17px at 375"
+      }
+    ]
+  }
+}
