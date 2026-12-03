@@ -23,7 +23,7 @@ const links = [...document.querySelectorAll(".bar__nav a")];
 const spy = new IntersectionObserver((entries) => {
   for (const e of entries) if (e.isIntersecting) links.forEach((a) => a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + e.target.id)));
 }, { rootMargin: "-45% 0px -50% 0px" });
-links.forEach((a) => { const t = document.querySelector(a.getAttribute("href")); if (t) spy.observe(t); });
+document.querySelectorAll("#hero, section.sec, footer").forEach((s) => spy.observe(s)); // sections without a link clear the mark
 
 // dealt moment 1: the value sentence lights word by word while it crosses the middle of the screen
 document.querySelectorAll("[data-words]").forEach((el) => {
@@ -38,13 +38,31 @@ document.querySelectorAll("[data-words]").forEach((el) => {
   } });
 });
 
-// the services drawing draws itself while it crosses the screen (scrubbed: it rests drawn under reduced motion)
+// the services drawing draws itself while it crosses the screen, then the render comes in under its lines
+// (scrubbed; under reduced motion it rests drawn and rendered). The switch under it picks a view for good.
 const dwg = document.querySelector(".dwg");
-if (dwg && !reduced) {
-  const groups = [[".dg--solid", 0, 0.45], [".dg--dims", 0.35, 0.75], [".dg--labels", 0.6, 0.9], [".dg--notes", 0.65, 0.95], [".dg--table", 0.7, 1]].map(([s, a, b]) => [dwg.querySelectorAll(s), a, b]); // both drawings, wide and upright
-  const set = (p) => groups.forEach(([gs, a, b]) => gs.forEach((g) => g.style.setProperty("--g", Math.max(0, Math.min(1, (p - a) / (b - a))).toFixed(3))));
-  set(0);
-  ScrollTrigger.create({ trigger: dwg, start: "top 85%", end: "center 45%", onUpdate: (st) => set(st.progress) });
+if (dwg) {
+  const groups = [[".dg--solid", 0, 0.4], [".dg--dims", 0.3, 0.65], [".dg--labels", 0.5, 0.8], [".dg--notes", 0.55, 0.85], [".dg--table", 0.6, 0.9]].map(([s, a, b]) => [dwg.querySelectorAll(s), a, b]); // both drawings, wide and upright
+  const views = [...dwg.querySelectorAll("[data-view]")];
+  const k = (p, a, b) => Math.max(0, Math.min(1, (p - a) / (b - a))).toFixed(3);
+  let picked = null;
+  const mark = (r) => views.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.view === "render") === r > 0.5)));
+  const set = (p) => {
+    groups.forEach(([gs, a, b]) => gs.forEach((g) => g.style.setProperty("--g", k(p, a, b))));
+    if (picked === null) { const r = k(p, 0.62, 1); dwg.style.setProperty("--r", r); mark(+r); }
+  };
+  views.forEach((b) => b.addEventListener("click", () => {
+    picked = b.dataset.view === "render" ? 1 : 0;
+    dwg.classList.add("is-picked");
+    dwg.style.setProperty("--r", picked);
+    mark(picked);
+  }));
+  if (reduced) mark(1);
+  else {
+    set(0);
+    // complete by the time the drawing sits where a menu jump to Servicios leaves it, so it never lands half drawn
+    ScrollTrigger.create({ trigger: dwg, start: "top 95%", end: "top 58%", onUpdate: (st) => set(st.progress), onRefresh: (st) => set(st.progress) });
+  }
 }
 
 /// process: the conversation plays the four steps in a loop while on screen; pausable; reduced motion shows the finished thread

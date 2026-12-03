@@ -37,34 +37,29 @@ a { color: inherit; }
 .bar { position: fixed; inset: 0 0 auto 0; z-index: 30; height: var(--bar-h); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; padding: 0 var(--gut); pointer-events: none; }
 .bar > * { pointer-events: auto; }
 .bar::before { content: ""; position: absolute; inset: 0 0 -36px 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(243,245,249,.85) 0%, rgba(243,245,249,.55) 55%, rgba(243,245,249,0) 100%); transition: opacity var(--dur-base) var(--ease); }
-.is-night .bar::before { opacity: 0; }
 .bar__logo img { height: 36px; width: auto; transition: filter var(--dur-base) var(--ease); }
 .bar__tag { transition: color var(--dur-base) var(--ease); }
-.is-night .bar__logo img { filter: brightness(0) invert(.96); }
-.is-night .bar__tag { color: #e4e8ef; }
 .bar__tag { margin: 0; font: 500 13px/1.2 var(--f-text); color: #3d4554; }
 .btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px; border-radius: 8px; font: 500 15px/1 var(--f-text); text-decoration: none; white-space: nowrap; transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
 .btn--wa { background: var(--navy); color: #fbfcff; box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 10px 24px -14px rgba(19, 42, 82, .7); }
 .btn--wa:hover { background: var(--navy-2); }
 .btn--wa:active { transform: translateY(1px); }
 .is-final:not(.is-solid) .bar .btn--wa { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(10, 15, 28, .35); }
-.is-night.is-final:not(.is-solid) .bar .btn--wa { color: #f3f5f9; box-shadow: inset 0 0 0 1px rgba(243, 245, 249, .55); }
 .btn:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
 .ic-wa { width: 20px; height: 20px; flex: none; }
 
-/* ---------- hero: a tall track, a stage that stays while the scene plays ---------- */
-.hero { position: relative; height: 430vh; }
+/* ---------- hero: a tall track, a stage that stays while the film plays ---------- */
+.hero { position: relative; height: 340vh; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--paper); }
-.posters, .scene, .scrim, .labels { position: absolute; inset: 0; }
+.posters, .film, .scrim, .labels { position: absolute; inset: 0; }
 .poster { position: absolute; inset: 0; opacity: 0; transition: opacity var(--dur-base) var(--ease); }
 .poster.is-on { opacity: 1; }
-.poster img { width: 100%; height: 100%; object-fit: cover; }
-.scene { width: 100%; height: 100%; display: block; opacity: 0; transition: opacity var(--dur-slow) var(--ease); }
-.is-3d .scene { opacity: 1; }
-.is-3d .posters { opacity: 0; transition: opacity var(--dur-slow) var(--ease) .1s; }
+.poster img, .film { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.film { display: block; z-index: 1; opacity: 0; transition: opacity var(--dur-base) var(--ease); background: var(--paper); }
+.is-film .film { opacity: 1; }
 .posters { z-index: 0; isolation: isolate; }
-.scene { z-index: 1; }
-.scrim { z-index: 2; pointer-events: none; background: radial-gradient(ellipse 78% 92% at 0% 100%, rgba(243,245,249,.9) 0%, rgba(243,245,249,.74) 42%, rgba(243,245,249,0) 78%); }
+.scrim { z-index: 2; pointer-events: none; background: radial-gradient(ellipse 70% 92% at 0% 100%, rgba(243,245,249,.92) 0%, rgba(243,245,249,.7) 40%, rgba(243,245,249,0) 76%); }
+.hero__note { position: absolute; right: var(--gut); bottom: 26px; z-index: 5; margin: 0; max-width: 34ch; font: 400 12px/1.4 var(--f-text); color: var(--muted); text-align: right; }
 
 /* the copy column: one moment at a time, each line rising through its own mask */
 .copy { position: absolute; left: var(--gut); bottom: clamp(56px, 11vh, 120px); width: min(60vw, 860px); z-index: 5; }
@@ -84,17 +79,13 @@ a { color: inherit; }
 .facts li { padding-top: 16px; font: 400 15px/1.4 var(--f-text); color: var(--ink); }
 .facts__k { display: block; margin-bottom: 6px; font: 500 13px/1.2 var(--f-text); color: var(--steel-ink); }
 
-/* callouts pinned to the model */
+/* tags pinned to the model, as a Revit view's annotations */
 .labels { pointer-events: none; z-index: 4; }
-.label { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 6px 8px; font: 500 13px/1 var(--f-text); letter-spacing: .01em; color: var(--ink); background: rgba(251, 252, 255, .92); border: 1px solid var(--hair); border-radius: 4px; white-space: nowrap; opacity: 0; transform: translate3d(-9999px, 0, 0); will-change: transform, opacity; }
-.label i { width: 7px; height: 7px; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 3px rgba(27, 54, 102, .16); }
-.label--dim { font-family: var(--f-mono); font-size: 12px; color: var(--steel-ink); background: none; border-color: transparent; padding-left: 2px; padding-right: 2px; text-shadow: 0 0 3px var(--paper), 0 0 6px var(--paper); }
-/* a dimension that sits over the model (the unit) keeps a paper box so it reads over the metal */
-.label--left { background: rgba(243, 245, 249, .92); border-color: rgba(77, 100, 136, .3); text-shadow: none; }
-.label--ref { color: var(--ink); font-size: 12px; padding: 2px 0; gap: 8px; }
-.label--ref::before { content: "A"; display: inline-grid; place-items: center; width: 20px; height: 20px; border: 1px solid currentColor; border-radius: 50%; font-size: 11px; }
+.label { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 6px 8px; font: 500 13px/1 var(--f-text); letter-spacing: .01em; color: var(--ink); background: rgba(251, 252, 255, .94); border: 1px solid var(--hair); border-radius: 4px; white-space: nowrap; opacity: 0; transform: translate3d(-9999px, 0, 0); will-change: transform, opacity; box-shadow: 0 8px 20px -14px rgba(10, 15, 28, .45); }
+.label.is-flip { flex-direction: row-reverse; padding: 6px 8px 6px 10px; }
+.label i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 3px rgba(27, 54, 102, .16); }
 
-/* the five moments, as a drawing's sheet index */
+/* the three moments, as a drawing's sheet index */
 .steps { position: absolute; left: 50%; bottom: 20px; z-index: 5; transform: translateX(-50%); padding: 4px 6px; background: rgba(243, 245, 249, .92); border: 1px solid var(--hair); border-radius: 999px; }
 .steps ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
 .steps button { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 32px; padding: 0 10px; cursor: pointer; font: 500 13px/1 var(--f-text); color: var(--muted); transition: color var(--dur-fast) var(--ease); }
@@ -103,15 +94,6 @@ a { color: inherit; }
 .steps button:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; border-radius: 3px; }
 .steps li.is-on button { color: var(--ink); }
 .steps li.is-on button::after { transform: scaleX(1.6); }
-
-/* loading screen over the stage: the first frame stays visible under the veil, the copy stays readable */
-.loader { position: absolute; left: 50%; bottom: 72px; z-index: 6; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: rgba(243, 245, 249, .94); border: 1px solid var(--hair); border-radius: 999px; transition: opacity var(--dur-base) var(--ease), visibility 0s linear var(--dur-base); }
-.loader__label { font: 500 13px/1 var(--f-text); color: var(--muted); }
-.loader__pct { min-width: 4ch; font: 500 13px/1 var(--f-text); font-variant-numeric: tabular-nums; color: var(--ink); }
-.loader__bar { position: relative; width: 120px; height: 1px; background: var(--hair); overflow: hidden; }
-.loader__bar i { position: absolute; inset: 0; background: var(--navy); transform-origin: left; transform: scaleX(var(--lp, 0)); transition: transform var(--dur-fast) var(--ease); }
-.is-ready .loader, .is-still .loader { opacity: 0; visibility: hidden; }
-.is-ready .copy, .is-still .copy { z-index: 5; }
 
 .cue { position: absolute; left: 50%; bottom: 74px; z-index: 5; margin: 0; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 7px 12px; font: 500 13px/1 var(--f-text); color: var(--ink); background: rgba(243, 245, 249, .92); border: 1px solid var(--hair); border-radius: 999px; transition: opacity var(--dur-fast) var(--ease); }
 .cue i { position: relative; width: 1px; height: 22px; background: var(--hair); overflow: hidden; }
@@ -130,11 +112,11 @@ a { color: inherit; }
   .bar__logo img { height: 28px; }
   .bar__tag { justify-self: end; font-size: 13px; text-align: right; }
   .bar__long { display: none; }
-  .is-night .bar__logo img { filter: none; }
-  .is-night .bar__tag { color: #3d4554; }
-  .is-night .bar::before { opacity: 1; }
   .bar .btn { display: none; }
-  .scrim { background: linear-gradient(0deg, rgba(243,245,249,.97) 0%, rgba(243,245,249,.9) 30%, rgba(243,245,249,0) 52%), linear-gradient(180deg, rgba(243,245,249,.8) 0%, rgba(243,245,249,0) 14%); }
+  /* the film fills the upper part of the screen, framed on the model; the copy sits on paper below */
+  .posters, .film { top: calc(var(--bar-h) + 18px); bottom: auto; height: 56svh; }
+  .poster img, .film { object-position: 64% 50%; }
+  .scrim { background: linear-gradient(0deg, rgba(243,245,249,1) 0%, rgba(243,245,249,1) 34%, rgba(243,245,249,0) 50%), linear-gradient(180deg, rgba(243,245,249,.85) 0%, rgba(243,245,249,0) 16%); }
   .copy { left: var(--gut); right: var(--gut); width: auto; bottom: calc(92px + var(--safe-b)); }
   .display { font-size: clamp(40px, 11.4vw, 60px); line-height: 1; }
   .statement { font-size: clamp(32px, 9vw, 46px); line-height: 1.04; }
@@ -142,19 +124,19 @@ a { color: inherit; }
   .facts { grid-template-columns: minmax(0, 1fr); margin-top: 20px; }
   .facts li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hair); font-size: 14px; }
   .facts__k { margin: 3px 0 0; }
-  /* the step index becomes a five-part progress line under the bar */
+  /* the step index becomes a three-part progress line under the bar */
   .steps { top: var(--bar-h); bottom: auto; left: var(--gut); right: var(--gut); transform: none; padding: 0; background: none; border: 0; border-radius: 0; }
-  .steps ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .steps ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .steps button { width: 100%; min-height: 24px; padding: 0; font-size: 0; gap: 0; }
   .steps button::after { width: 100%; height: 2px; transform: none; background: rgba(10, 15, 28, .14); transition: background-color var(--dur-fast) var(--ease); }
   .steps li.is-on button::after, .steps li.is-done button::after { transform: none; background: var(--navy); }
   .moment__cta { display: none; }
   .label { font-size: 11px; padding: 5px 8px 5px 7px; }
-  /* on the phone the dimension labels sit over the drawing: they keep a paper box */
-  .label--dim:not(.label--ref) { background: rgba(243, 245, 249, .92); border-color: rgba(77, 100, 136, .3); text-shadow: none; padding: 4px 6px; }
+  .label:nth-child(1), .label:nth-child(4), .label:nth-child(6) { display: none; }
+  /* on the phone the caption waits for the model (the opening frame is the drawing) and sits under the progress line */
+  .hero__note { top: calc(var(--bar-h) + 28px); bottom: auto; left: var(--gut); right: auto; max-width: 30ch; font-size: 11px; text-align: left; opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
+  .is-scrolled .hero__note { opacity: 1; }
   .cue { top: calc(var(--bar-h) + 30px); bottom: auto; left: auto; right: var(--gut); transform: none; }
-  html:not(.is-ready):not(.is-still) .cue { opacity: 0; }
-  .loader { top: calc(var(--bar-h) + 30px); bottom: auto; }
   .actionbar { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 12px var(--gut) calc(12px + var(--safe-b)); background: linear-gradient(0deg, rgba(243,245,249,1) 55%, rgba(243,245,249,0)); }
   .actionbar .btn { width: 100%; justify-content: center; height: 52px; font-size: 16px; }
 }
@@ -162,5 +144,5 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
   /* the copy changes by opacity only: no line travels */
-  .ln > span, .meta, .facts, .moment__cta, .label { transform: none !important; }
+  .ln > span, .meta, .facts, .moment__cta { transform: none !important; }
 }

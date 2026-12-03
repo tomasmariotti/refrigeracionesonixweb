@@ -149,9 +149,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..600&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400..500&display=swap" rel="stylesheet">
-<!-- the first frame of the scene, painted before any script: it is the page's largest image -->
-<link rel="preload" as="image" href="/posters/d-0.webp" media="(orientation: landscape)" fetchpriority="high">
-<link rel="preload" as="image" href="/posters/m-0.webp" media="(orientation: portrait)" fetchpriority="high">
+<!-- the first frame of the film, painted before any script: it is the page's largest image -->
+<link rel="preload" as="image" href="/hero/p-0.webp" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" as="image" href="/hero/p-0-m.webp" media="(max-width: 760px)" fetchpriority="high">
 <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
@@ -175,27 +175,23 @@
 <main id="top">
   <section class="hero" id="hero" aria-labelledby="hero-h">
     <div class="stage">
+      <!-- from a real Revit duct plan to the finished room: one film scrubbed by the scroll, three stills while it loads -->
       <div class="posters" aria-hidden="true">
-        <picture class="poster is-on" data-i="0"><source media="(orientation: portrait)" srcset="/posters/m-0.webp"><img src="/posters/d-0.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></picture>
-        <picture class="poster" data-i="1"><source media="(orientation: portrait)" data-srcset="/posters/m-1.webp"><img data-src="/posters/d-1.webp" alt="" width="1600" height="900" decoding="async"></picture>
-        <picture class="poster" data-i="2"><source media="(orientation: portrait)" data-srcset="/posters/m-2.webp"><img data-src="/posters/d-2.webp" alt="" width="1600" height="900" decoding="async"></picture>
-        <picture class="poster" data-i="3"><source media="(orientation: portrait)" data-srcset="/posters/m-3.webp"><img data-src="/posters/d-3.webp" alt="" width="1600" height="900" decoding="async"></picture>
-        <picture class="poster" data-i="4"><source media="(orientation: portrait)" data-srcset="/posters/m-4.webp"><img data-src="/posters/d-4.webp" alt="" width="1600" height="900" decoding="async"></picture>
+        <picture class="poster is-on" data-i="0"><source media="(max-width: 760px)" srcset="/hero/p-0-m.webp"><img src="/hero/p-0.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></picture>
+        <picture class="poster" data-i="1"><source media="(max-width: 760px)" data-srcset="/hero/p-1-m.webp"><img data-src="/hero/p-1.webp" alt="" width="1600" height="900" decoding="async"></picture>
+        <picture class="poster" data-i="2"><source media="(max-width: 760px)" data-srcset="/hero/p-2-m.webp"><img data-src="/hero/p-2.webp" alt="" width="1600" height="900" decoding="async"></picture>
       </div>
-      <canvas class="scene" aria-hidden="true"></canvas>
+      <video class="film" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
       <div class="scrim" aria-hidden="true"></div>
 
-      <!-- labels pinned to points of the model; drawn as a section drawing's callouts -->
+      <!-- tags pinned to the model, as a Revit view's annotations (sizes from the duct plan) -->
       <div class="labels" aria-hidden="true">
-        <span class="label" data-anchor="unit"><i></i>Unidad interior · 24 cm de alto</span>
-        <span class="label" data-anchor="duct"><i></i>Conducto al difusor</span>
-        <span class="label" data-anchor="slot"><i></i>Difusor lineal</span>
-        <span class="label label--dim" data-anchor="plenum">Pleno técnico 40 cm</span>
-        <span class="label label--dim" data-anchor="board">Placa de yeso 12,5 mm</span>
-        <span class="label label--dim" data-anchor="slab">Losa 18 cm</span>
-        <span class="label label--dim label--left" data-anchor="unitdim">Unidad 24 cm</span>
-        <span class="label label--dim label--ref" data-anchor="ref">Corte A-A · medidas de referencia</span>
-        <span class="label" data-anchor="copper"><i></i>Cobre a la unidad exterior</span>
+        <span class="label" data-x=".700" data-y=".140"><i></i>Conducto 25 × 25 cm</span>
+        <span class="label" data-x=".726" data-y=".378"><i></i>Reja de inyección</span>
+        <span class="label" data-x=".656" data-y=".520"><i></i>Conducto 75 × 30 cm</span>
+        <span class="label" data-x=".687" data-y=".606"><i></i>Cobre líquido y gas</span>
+        <span class="label" data-x=".612" data-y=".690"><i></i>Unidad interior VRV</span>
+        <span class="label" data-x=".470" data-y=".780"><i></i>Retorno</span>
       </div>
 
       <div class="copy">
@@ -204,17 +200,11 @@
           <p class="meta">Diseño, cálculo e instalación en CABA y GBA para arquitectos, desarrolladoras y constructoras.</p>
         </div>
         <div class="moment" data-m="1">
-          <p class="statement"><span class="ln"><span>Arriba del cielorraso:</span></span> <span class="ln"><span>la unidad, el conducto</span></span> <span class="ln"><span>y el cobre.</span></span></p>
+          <p class="statement"><span class="ln"><span>Del plano</span></span> <span class="ln"><span>al conducto real.</span></span></p>
+          <p class="meta">Cada unidad, cada reducción de conducto y cada reja se dibuja y se calcula antes de llegar a obra.</p>
         </div>
         <div class="moment" data-m="2">
-          <p class="statement"><span class="ln"><span>Calculado antes</span></span> <span class="ln"><span>de construir.</span></span></p>
-          <p class="meta">Cargas térmicas, caudales y recorridos, coordinados con arquitectura y estructura.</p>
-        </div>
-        <div class="moment" data-m="3">
           <p class="statement"><span class="ln"><span>El aire llega</span></span> <span class="ln"><span>a cada rincón.</span></span> <span class="ln"><span class="muted">El equipo, a&nbsp;ninguna vista.</span></span></p>
-        </div>
-        <div class="moment" data-m="4">
-          <p class="statement"><span class="ln"><span>VRV y VRF</span></span> <span class="ln"><span>coordinados con su obra.</span></span></p>
           <ul class="facts">
             <li><span class="facts__k">Zona</span>CABA y GBA</li>
             <li><span class="facts__k">Ingeniería</span>Propia, del cálculo a la puesta en marcha</li>
@@ -226,20 +216,14 @@
 
       <nav class="steps" aria-label="Momentos del recorrido">
         <ol>
-          <li><button type="button">Ambiente</button></li>
-          <li><button type="button">Pleno</button></li>
-          <li><button type="button">Corte</button></li>
-          <li><button type="button">Aire</button></li>
-          <li><button type="button">Obra</button></li>
+          <li><button type="button">Plano</button></li>
+          <li><button type="button">Sistema</button></li>
+          <li><button type="button">Espacio</button></li>
         </ol>
       </nav>
 
-      <div class="loader" role="status" aria-live="polite">
-        <span class="loader__label">Cargando escena 3D</span>
-        <span class="loader__pct">0%</span>
-        <span class="loader__bar"><i></i></span>
-      </div>
-      <p class="cue" aria-hidden="true"><i></i>Deslice para ver el corte</p>
+      <p class="hero__note">Visualización generada a partir de un plano de conductos real del estudio. No es una foto de obra.</p>
+      <p class="cue" aria-hidden="true"><i></i>Deslice para recorrer el proyecto</p>
     </div>
   </section>
 
@@ -268,6 +252,8 @@
               <pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#0a0f1c" stroke-width="0.6"/></pattern>
               <marker id="ar" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#0a0f1c"/></marker>
             </defs>
+            <!-- the same section rendered, fitted to the drawing's lines (shown once the drawing is complete) -->
+            <image class="dw-render" href="/img/corte-render.webp" x="0" y="60" width="624" height="260" preserveAspectRatio="none"/>
             <!-- notes -->
             <g class="dg dg--notes" font-size="10.5">
               <text x="24" y="28" class="dw-cap">Notas (salvo indicación)</text>
@@ -340,6 +326,7 @@
               <pattern id="hxv" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#0a0f1c" stroke-width="0.6"/></pattern>
               <marker id="arv" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#0a0f1c"/></marker>
             </defs>
+            <image class="dw-render" href="/img/corte-render-m.webp" x="0" y="60" width="320" height="260" preserveAspectRatio="none"/>
             <g class="dg dg--notes">
               <text x="8" y="16" class="dw-cap">Notas (salvo indicación)</text>
               <text x="8" y="38"><tspan class="dw-nb">1</tspan>  Unidad suspendida con varilla roscada</text>
@@ -394,6 +381,13 @@
               <text x="8" y="520"><tspan class="dw-code">G2</tspan> holgura inferior · 10 cm</text>
             </g>
           </svg>
+          <figcaption class="dwg__cap">
+            <div class="dwg__view" role="group" aria-label="Vista del corte">
+              <button type="button" data-view="dibujo" aria-pressed="false">Dibujo</button>
+              <button type="button" data-view="render" aria-pressed="false">Render</button>
+            </div>
+            <p>Render esquemático hecho sobre el corte, no es una foto de obra.</p>
+          </figcaption>
         </figure>
         <ol class="method">
           <li><span class="method__k">Ingeniería y cálculo</span><p>Cargas térmicas, caudales y presiones, con documentación para licitación y obra.</p></li>

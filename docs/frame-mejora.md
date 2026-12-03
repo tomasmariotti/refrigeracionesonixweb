@@ -103,3 +103,50 @@ Aparte: `vercel.json` de la raíz publica el sitio estático, no `web3d/`. Antes
 - Orden: Imagen 1 → aprobación → Imagen 2 → aprobación → video.
 - Si Imagen 2 se desvía, regenerarla reforzando la lista de "keep identical". Si el video mueve la cámara, reforzar "static locked-off camera".
 - Si aparece una referencia de Motion Sites, se rehacen las secciones 3 a 5 con su ritmo, sin cambiar la paleta.
+
+## Segunda pasada: hero "Del plano al espacio" y corte con render (2026-12-03)
+
+Pedido: reemplazar el hero 3D (la casa) por uno basado en los planos Revit del cliente (`TEMPLO_VRV_Y_CONDUCTOS_v07.pdf`), realista y técnico. Reemplaza la sección 3 a 5 de arriba (el video del cierre queda descartado).
+
+### Concepto
+Una sola película que avanza con el scroll, en tres momentos:
+1. **Plano:** el plano de conductos del salón (hoja P02 del PDF, recortada sin rótulo ni datos del cliente) dibujado como vista oculta de Revit.
+2. **Sistema:** el mismo dibujo se vuelve el modelo axonométrico fotorrealista. Unidades VRV, conductos con sus reducciones (75×30 → 25×25), ramales y rejas, con etiquetas tipo Revit.
+3. **Espacio:** la cámara baja y entra al salón terminado. Los equipos quedan ocultos y solo se ven las rejas lineales.
+
+Lleva la leyenda "Visualización generada a partir de un plano de conductos real del estudio. No es una foto de obra."
+
+### Modelos, ajustes y costo (cuenta fal.ai del usuario)
+| Paso | Modelo | Ajustes | Costo aprox. |
+|---|---|---|---|
+| Modelo 3D desde el plano | `openai/gpt-image-2.6/flare/edit` | 1920×1088, `quality: high` | USD 0,04 |
+| Dibujo de líneas desde el modelo (misma cámara) | ídem | ídem | USD 0,04 |
+| Modelo con rejas de aluminio, sin naranja | ídem | ídem | USD 0,04 |
+| Interior terminado | ídem | ídem | USD 0,04 |
+| Video 1: dibujo → modelo | `fal-ai/kling-video/o1/image-to-video` | primer y último cuadro, 5 s | USD 0,56 |
+| Video 2: modelo → interior | ídem | ídem | USD 0,56 |
+| Corte A-A en render | `openai/gpt-image-2.6/flare/edit` | 1920×800, `quality: high` | USD 0,04 |
+
+Total: unos USD 1,5, más un par de pruebas descartadas. Seedance v1 pro figuraba como discontinuado y no se usó. Los prompts completos están en el historial de fal.ai de la cuenta.
+
+### En la web
+- `web3d/public/hero/`:
+  - `hero-d.mp4`: 1280×720, 1,8 MB;
+  - `hero-m.mp4`: 960×540, 1,0 MB;
+  - los dos videos se concatenan con ffmpeg, con un cuadro clave cada 6 para que el scroll busque cuadros sin saltos;
+  - `p-0/1/2(-m).webp`: los tres cuadros fijos.
+- `web3d/src/main.js`:
+  - el video se descarga entero (blob) después de la carga y el scroll fija `currentTime`;
+  - mientras carga, y siempre con `?still`, movimiento reducido o ahorro de datos, se usan los tres cuadros fijos con fundido.
+- `web3d/src/motion.js`: tres momentos (`MOMENTS = [0, .46, 1]`) y las etiquetas del momento 2.
+- Se quitaron `scene.js`, `public/posters/` y la dependencia `three`. `vite.config.js` quedó sin el endpoint `/__poster`.
+- Corte A-A:
+  - el render se deformó por tramos para calzar sobre las líneas del dibujo (`public/img/corte-render(-m).webp`). Se ajustó el render y no el dibujo, porque las proporciones del dibujo son las acotadas;
+  - el dibujo se traza con el scroll y después entra el render debajo de las líneas;
+  - el selector "Dibujo / Render" deja elegir la vista;
+  - leyenda: "Render esquemático hecho sobre el corte, no es una foto de obra".
+- `public/share.jpg` se regeneró desde el cuadro del modelo.
+
+### Falta
+- Probar en un celular real con datos móviles: cuánto tarda en pasar del cuadro fijo al video, y si el scroll se siente fluido.
+- Que el cliente apruebe usar su plano (recortado, sin rótulo) como base de la visualización.

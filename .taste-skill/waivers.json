@@ -1,0 +1,27 @@
+[
+    {
+        "check":  "copy-headings",
+        "target":  "No empezamos instalando equipos",
+        "reason":  "Spanish headings: they name the equipment, the project, the works and the firm practices (equipos, proyecto, Vivienda, Edificio); the checker noun list is English."
+    },
+    {
+        "check":  "empty-visual",
+        "target":  "svg.dg-svg",
+        "reason":  "On the phone the kit diagram draws its vertical tree (labelled nodes with icons and hairline branches, checked at 390); its svg holds only the 1px lines, so the area test reads it as empty."
+    },
+    {
+        "check":  "button-styles",
+        "target":  "(one screen)",
+        "reason":  "The other two styles are the kit diagram nodes on the services screen, not controls; the page has one primary and one secondary button."
+    },
+    {
+        "check":  "phone-number",
+        "target":  "li:nth-of-type(2)",
+        "reason":  "The client own business line, printed once in the footer so architects can call it; given by the client, the site exists to get calls and messages."
+    },
+    {
+        "check":  "phone-number",
+        "target":  "nav__actions",
+        "reason":  "The main action is the client own WhatsApp chat (wa.me with the business number); every WhatsApp link carries it, as WhatsApp requires."
+    }
+]
